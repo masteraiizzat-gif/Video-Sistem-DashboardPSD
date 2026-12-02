@@ -1,0 +1,44 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff;overflow:hidden}
+.ttl{position:absolute;left:60px;width:960px;text-align:center;font-weight:900;font-size:96px;line-height:1.05;letter-spacing:-0.03em;opacity:0}
+.sub{position:absolute;left:60px;width:960px;text-align:center;font-size:46px;font-weight:700;color:#BAE6FD;opacity:0}
+.step{position:absolute;left:0;width:1080px;text-align:center;top:300px;font-size:34px;font-weight:700;letter-spacing:.14em;color:#7DD3FC;opacity:0}
+.shot{position:absolute;left:40px;top:560px;width:1000px;height:860px;overflow:hidden;border-radius:30px;background:#020817;box-shadow:0 0 0 3px rgba(125,211,252,.35),0 30px 80px rgba(0,0,0,.5)}
+.cam{position:absolute;left:0;top:0;width:1600px;height:732px}
+.cam .media{position:absolute;left:0;top:0;width:1600px;height:732px}
+.ring{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:6px solid #fff;opacity:0;box-shadow:0 0 24px rgba(125,211,252,.9)}
+.note{position:absolute;left:60px;width:960px;top:1470px;text-align:center;font-size:40px;color:#E0F2FE;opacity:0}
+</style>
+  <div id="root" data-composition-id="rekod" data-width="1080" data-height="1920" data-duration="4.6">
+    <div class="bgn" style="position:absolute;inset:0;background:radial-gradient(1000px 900px at 50% 30%,#16357A 0%,#0B1B3A 60%,#07122A 100%)"></div>
+    <div id="rekod-shot" class="shot"><div class="cam" id="rekod-cam" data-layout-allow-overflow><video id="rekod-v0" class="clip media" src="assets/psd_clean.mp4" data-start="0.0" data-duration="2.0" data-media-start="69.6" data-track-index="0" muted playsinline></video><video id="rekod-v1" class="clip media" src="assets/psd_clean.mp4" data-start="2.0" data-duration="2.6" data-media-start="107.55" data-track-index="0" muted playsinline></video><div id="rekod-rg0" class="ring" style="left:1389px;top:42px"></div><div id="rekod-rg1" class="ring" style="left:746px;top:446px"></div></div></div>
+    <div id="k-s1" class="step">LANGKAH 1</div>
+    <div id="k-t1" class="ttl" style="top:360px;font-size:96px;">Tekan Rekod Baru</div>
+    <div id="k-s2" class="step">LANGKAH 2</div>
+    <div id="k-t2" class="ttl" style="top:360px;font-size:96px;">Pilih rawatan</div>
+    <div id="k-n1" class="note">Di kaunter atau di telefon</div>
+    <div id="k-n2" class="note">63 perkhidmatan terus dari katalog</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#rekod-cam",{x:-3114.0,y:0,scale:2.6,transformOrigin:"0 0"},0.0);
+    tl.to("#rekod-cam",{x:-430.2,y:4.4,scale:1.163,duration:0.5,ease:"power3.inOut"},0.75);
+    tl.set("#rekod-cam",{x:-430.2,y:4.4,scale:1.163,transformOrigin:"0 0"},2.0);
+    tl.fromTo("#rekod-rg0",{opacity:1,scale:0.35},{opacity:0,scale:1.7,duration:0.5,ease:"power2.out",immediateRender:false},0.5);
+    tl.fromTo("#rekod-rg1",{opacity:1,scale:0.35},{opacity:0,scale:1.7,duration:0.5,ease:"power2.out",immediateRender:false},4.0);
+    tl.set("#k-s1",{opacity:1},0);
+    tl.set("#k-s1",{opacity:0},2.0);
+    tl.set("#k-t1",{opacity:1},0);
+    tl.set("#k-t1",{opacity:0},2.0);
+    tl.fromTo("#k-n1",{opacity:0},{opacity:1,duration:0.3,immediateRender:false},0.25);
+    tl.set("#k-n1",{opacity:0},2.0);
+    tl.set("#k-s2",{opacity:1},2.0);
+    tl.fromTo("#k-t2",{opacity:0,scale:1.28},{opacity:1,scale:1,duration:0.22,ease:"power4.out",immediateRender:false},2.0);
+    tl.fromTo("#k-n2",{opacity:0},{opacity:1,duration:0.3,immediateRender:false},2.4);
+    tl.fromTo("#rekod-shot",{scale:1.25,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"power3.out",immediateRender:false},0);
+
+    window.__timelines["rekod"] = tl;
+  </script>
+</template>

@@ -10,3 +10,5 @@ __pycache__/
 deliverables/work-*/
 deliverables/.*hf-transaction*/
 *.m4a
+promo-whatsapp/assets/
+promo-whatsapp/.hyperframes/

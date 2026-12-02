@@ -1,0 +1,95 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff;overflow:hidden}
+.ttl{position:absolute;left:60px;width:960px;text-align:center;font-weight:900;font-size:96px;line-height:1.05;letter-spacing:-0.03em;opacity:0}
+.sub{position:absolute;left:60px;width:960px;text-align:center;font-size:46px;font-weight:700;color:#BAE6FD;opacity:0}
+.step{position:absolute;left:0;width:1080px;text-align:center;top:300px;font-size:34px;font-weight:700;letter-spacing:.14em;color:#7DD3FC;opacity:0}
+.shot{position:absolute;left:40px;top:560px;width:1000px;height:860px;overflow:hidden;border-radius:30px;background:#020817;box-shadow:0 0 0 3px rgba(125,211,252,.35),0 30px 80px rgba(0,0,0,.5)}
+.cam{position:absolute;left:0;top:0;width:1600px;height:732px}
+.cam .media{position:absolute;left:0;top:0;width:1600px;height:732px}
+.ring{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:6px solid #fff;opacity:0;box-shadow:0 0 24px rgba(125,211,252,.9)}
+.note{position:absolute;left:60px;width:960px;top:1470px;text-align:center;font-size:40px;color:#E0F2FE;opacity:0}
+
+#bg1{position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 30%,#5A3A1A 0%,#2A1A0E 55%,#140C06 100%)}
+.clk{position:absolute;left:0;width:1080px;top:250px;text-align:center;font-family:'Space Mono',monospace;font-weight:700;font-size:132px;color:#FBBF24;opacity:0;text-shadow:0 0 40px rgba(251,191,36,.45)}
+.rcpt{position:absolute;width:560px;padding:26px 30px;background:#F3EEE2;color:#2B2218;font-family:'Space Mono',monospace;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0}
+.rcpt .rh{font-size:28px;font-weight:700;letter-spacing:.08em;margin-bottom:10px}
+.rcpt .rl{font-size:30px;line-height:1.25}
+.rcpt .rp{font-size:44px;font-weight:700;margin-top:8px}
+.rcpt .rz{font-size:22px;color:#766B5B;margin-top:6px}
+.calc{position:absolute;left:640px;top:1360px;width:380px;height:300px;border-radius:26px;background:#1F2937;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.calc .scr{position:absolute;left:24px;top:24px;width:332px;height:110px;border-radius:12px;background:#A7B59A}
+.cd{position:absolute;right:20px;top:18px;font-family:'Space Mono',monospace;font-weight:700;font-size:64px;color:#1f2a1a;opacity:0}
+.calc .keys{position:absolute;left:24px;top:152px;width:332px;height:124px;background:repeating-linear-gradient(90deg,#374151 0 70px,transparent 70px 84px);border-radius:10px;opacity:.9}
+.mark{position:absolute;font-weight:900;font-style:italic;color:#EF4444;font-size:58px;opacity:0;transform:rotate(-8deg)}
+</style>
+  <div id="root" data-composition-id="malam" data-width="1080" data-height="1920" data-duration="6.0">
+    <div id="bg1"></div>
+    <div id="m-clk0" class="clk">21:30</div>
+    <div id="m-clk1" class="clk">21:52</div>
+    <div id="m-clk2" class="clk">22:18</div>
+    <div id="m-clk3" class="clk">22:41</div>
+    <div id="m-clk4" class="clk">23:06</div>
+    <div id="m-t0" class="ttl" style="top:470px;font-size:92px;">Pukul 9:30 malam.</div>
+    <div id="m-t0b" class="sub" style="top:580px;font-size:58px;color:#FDE68A">Kaunter belum tutup.</div>
+    <div id="m-t1" class="ttl" style="top:500px;font-size:92px;">Kedai dapat berapa?</div>
+    <div id="m-t2" class="ttl" style="top:500px;font-size:92px;">Terapis dapat berapa?</div>
+    <div id="m-t3" class="ttl" style="top:500px;font-size:92px;color:#FCA5A5">Kira semula… lagi.</div>
+    <div id="m-pile" style="position:absolute;inset:0" data-layout-allow-overlap>
+      <div id="m-r0" class="rcpt" style="left:60px;top:830px"><div class="rh">RESIT · KAUNTER</div><div class="rl"><span>A06 Urutan Seluruh Badan (1j30m)</span></div><div class="rp">RM 150.00</div><div class="rz">- - - - - - - - - - - - - -</div></div>
+      <div id="m-r1" class="rcpt" style="left:90px;top:1090px"><div class="rh">RESIT · KAUNTER</div><div class="rl"><span>A04 Urutan Separuh Badan</span></div><div class="rp">RM 75.00</div><div class="rz">- - - - - - - - - - - - - -</div></div>
+      <div id="m-r2" class="rcpt" style="left:50px;top:1300px"><div class="rh">RESIT · KAUNTER</div><div class="rl"><span>A02 Urutan Tangan / Kaki</span></div><div class="rp">RM 40.00</div><div class="rz">- - - - - - - - - - - - - -</div></div>
+      <div id="m-r3" class="rcpt" style="left:100px;top:1500px"><div class="rh">RESIT · KAUNTER</div><div class="rl"><span>A01 Urutan Sengkak Perut</span></div><div class="rp">RM 30.00</div><div class="rz">- - - - - - - - - - - - - -</div></div>
+      <div class="calc"><div class="scr"><div id="m-cd0" class="cd">150</div><div id="m-cd1" class="cd">150−50</div><div id="m-cd2" class="cd">100</div><div id="m-cd3" class="cd">75−?</div><div id="m-cd4" class="cd" style="color:#B91C1C">ERR</div></div><div class="keys"></div></div>
+      <div id="m-mk0" class="mark" style="left:640px;top:1000px">kedai = ?</div>
+      <div id="m-mk1" class="mark" style="left:660px;top:1170px">terapis = ?</div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#m-clk0",{opacity:1},0);
+    tl.set("#m-clk0",{opacity:0},2.0);
+    tl.set("#m-clk1",{opacity:1},2.0);
+    tl.set("#m-clk1",{opacity:0},3.0);
+    tl.set("#m-clk2",{opacity:1},3.0);
+    tl.set("#m-clk2",{opacity:0},4.0);
+    tl.set("#m-clk3",{opacity:1},4.0);
+    tl.set("#m-clk3",{opacity:0},5.0);
+    tl.set("#m-clk4",{opacity:1},5.0);
+    tl.set("#m-t0",{opacity:1},0);
+    tl.set("#m-t0",{opacity:0},2.0);
+    tl.fromTo("#m-t0b",{opacity:0},{opacity:1,duration:0.3,immediateRender:false},0.7);
+    tl.set("#m-t0b",{opacity:0},2.0);
+    tl.fromTo("#m-t1",{opacity:0,scale:1.28},{opacity:1,scale:1,duration:0.22,ease:"power4.out",immediateRender:false},2.0);
+    tl.set("#m-t1",{opacity:0},3.4);
+    tl.fromTo("#m-t2",{opacity:0,scale:1.28},{opacity:1,scale:1,duration:0.22,ease:"power4.out",immediateRender:false},3.4);
+    tl.set("#m-t2",{opacity:0},4.8);
+    tl.fromTo("#m-t3",{opacity:0,scale:1.28},{opacity:1,scale:1,duration:0.22,ease:"power4.out",immediateRender:false},4.8);
+    tl.set("#m-r0",{opacity:1},0);
+    tl.fromTo("#m-r1",{opacity:1,y:-900,rotation:6},{opacity:1,y:0,rotation:2,duration:0.32,ease:"power3.in",immediateRender:false},1.68);
+    tl.fromTo("#m-r2",{opacity:1,y:-900,rotation:-6},{opacity:1,y:0,rotation:-2,duration:0.32,ease:"power3.in",immediateRender:false},2.2800000000000002);
+    tl.fromTo("#m-r3",{opacity:1,y:-900,rotation:9},{opacity:1,y:0,rotation:3,duration:0.32,ease:"power3.in",immediateRender:false},2.8800000000000003);
+    tl.set("#m-r0",{rotation:-3},0);
+    tl.set("#m-cd0",{opacity:1},0);
+    tl.set("#m-cd0",{opacity:0},1.0);
+    tl.set("#m-cd1",{opacity:1},1.0);
+    tl.set("#m-cd1",{opacity:0},2.4);
+    tl.set("#m-cd2",{opacity:1},2.4);
+    tl.set("#m-cd2",{opacity:0},3.3);
+    tl.set("#m-cd3",{opacity:1},3.3);
+    tl.set("#m-cd3",{opacity:0},4.6);
+    tl.set("#m-cd4",{opacity:1},4.6);
+    tl.fromTo("#m-mk0",{opacity:0,scale:1.28},{opacity:1,scale:1,duration:0.22,ease:"power4.out",immediateRender:false},3.8);
+    tl.fromTo("#m-mk1",{opacity:0,scale:1.28},{opacity:1,scale:1,duration:0.22,ease:"power4.out",immediateRender:false},4.3);
+    tl.to("#m-pile",{x:14,duration:0.06},5.20);
+    tl.to("#m-pile",{x:-12,duration:0.06},5.26);
+    tl.to("#m-pile",{x:10,duration:0.06},5.32);
+    tl.to("#m-pile",{x:-8,duration:0.06},5.38);
+    tl.to("#m-pile",{x:6,duration:0.06},5.44);
+    tl.to("#m-pile",{x:0,duration:0.06},5.50);
+    tl.to("#root",{opacity:0.0,duration:0.12},5.88);
+
+    window.__timelines["malam"] = tl;
+  </script>
+</template>

@@ -1,0 +1,51 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff;overflow:hidden}
+.ttl{position:absolute;left:60px;width:960px;text-align:center;font-weight:900;font-size:96px;line-height:1.05;letter-spacing:-0.03em;opacity:0}
+.sub{position:absolute;left:60px;width:960px;text-align:center;font-size:46px;font-weight:700;color:#BAE6FD;opacity:0}
+.step{position:absolute;left:0;width:1080px;text-align:center;top:300px;font-size:34px;font-weight:700;letter-spacing:.14em;color:#7DD3FC;opacity:0}
+.shot{position:absolute;left:40px;top:560px;width:1000px;height:860px;overflow:hidden;border-radius:30px;background:#020817;box-shadow:0 0 0 3px rgba(125,211,252,.35),0 30px 80px rgba(0,0,0,.5)}
+.cam{position:absolute;left:0;top:0;width:1600px;height:732px}
+.cam .media{position:absolute;left:0;top:0;width:1600px;height:732px}
+.ring{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:6px solid #fff;opacity:0;box-shadow:0 0 24px rgba(125,211,252,.9)}
+.note{position:absolute;left:60px;width:960px;top:1470px;text-align:center;font-size:40px;color:#E0F2FE;opacity:0}
+
+.big{position:absolute;left:0;width:1080px;text-align:center;font-weight:900;letter-spacing:-0.03em;opacity:0}
+.lbl{font-size:40px;font-weight:700;letter-spacing:.14em;color:#93C5FD;display:block;margin-bottom:6px}
+#q-split{position:absolute;left:538px;top:1010px;width:4px;height:0;background:#7DD3FC}
+</style>
+  <div id="root" data-composition-id="kira" data-width="1080" data-height="1920" data-duration="7.4">
+    <div class="bgn" style="position:absolute;inset:0;background:radial-gradient(1000px 900px at 50% 30%,#16357A 0%,#0B1B3A 60%,#07122A 100%)"></div>
+    <div id="kira-shot" class="shot"><div class="cam" id="kira-cam" data-layout-allow-overflow><img id="kira-i0" class="clip media" src="assets/stills/kira_form.png" data-start="0.0" data-duration="4.4" data-track-index="0" alt=""><img id="kira-i1" class="clip media" src="assets/stills/semak_hold.png" data-start="4.4" data-duration="3.0" data-track-index="0" alt=""></div></div>
+    <div id="q-t1" class="ttl" style="top:300px;font-size:96px;">Kedai &amp; baki<br>dikira sendiri</div>
+    <div id="q-n150" class="big" style="top:760px;font-size:200px"><span class="lbl">JUMLAH</span>RM150</div>
+    <div id="q-split"></div>
+    <div id="q-nk" class="big" style="top:1060px;left:-270px;font-size:150px;color:#4ADE80"><span class="lbl" style="color:#86EFAC">KEDAI</span>RM50</div>
+    <div id="q-nb" class="big" style="top:1060px;left:270px;font-size:150px"><span class="lbl">BAKI</span>RM100</div>
+    <div id="q-tier" class="note" style="top:1420px">Tier RM150 → kedai RM50</div>
+    <div id="q-t2" class="ttl" style="top:300px;font-size:92px;">Ikut jadual tier,<br>tanpa kalkulator</div>
+    <div id="q-n2" class="note">Pecahan gaji terapis pun siap</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#kira-cam",{x:-430.2,y:4.4,scale:1.163,transformOrigin:"0 0"},0.0);
+    tl.to("#kira-cam",{x:-1040.0,y:-1189.6,scale:2.8,duration:0.5,ease:"power3.inOut"},0.35);
+    tl.set("#kira-cam",{x:-498.7,y:-61.9,scale:1.259,transformOrigin:"0 0"},4.4);
+    tl.fromTo("#q-t1",{opacity:0,scale:1.28},{opacity:1,scale:1,duration:0.22,ease:"power4.out",immediateRender:false},0.1);
+    tl.set("#q-t1",{opacity:0},4.4);
+    tl.to("#kira-shot",{opacity:0,scale:0.92,duration:0.3,ease:"power2.in"},1.35);
+    tl.fromTo("#q-n150",{opacity:0,scale:1.28},{opacity:1,scale:1,duration:0.22,ease:"power4.out",immediateRender:false},1.45);
+    tl.to("#q-n150",{y:-120,scale:0.8,duration:0.35,ease:"power3.inOut"},2.4);
+    tl.to("#q-split",{height:380,duration:0.3,ease:"power2.out"},2.6);
+    tl.fromTo("#q-nk",{opacity:0,scale:1.28},{opacity:1,scale:1,duration:0.22,ease:"power4.out",immediateRender:false},2.4);
+    tl.fromTo("#q-nb",{opacity:0,scale:1.28},{opacity:1,scale:1,duration:0.22,ease:"power4.out",immediateRender:false},3.4);
+    tl.fromTo("#q-tier",{opacity:0,y:40},{opacity:1,y:0,duration:0.35,ease:"power3.out",immediateRender:false},2.7);
+    tl.to(["#q-n150","#q-nk","#q-nb","#q-split","#q-tier"],{opacity:0,duration:0.25},4.3);
+    tl.fromTo("#kira-shot",{opacity:0,scale:0.92},{opacity:1,scale:1,duration:0.35,ease:"power3.out",immediateRender:false},4.4);
+    tl.fromTo("#q-t2",{opacity:0,scale:1.28},{opacity:1,scale:1,duration:0.22,ease:"power4.out",immediateRender:false},4.5);
+    tl.fromTo("#q-n2",{opacity:0,y:40},{opacity:1,y:0,duration:0.35,ease:"power3.out",immediateRender:false},5.4);
+
+    window.__timelines["kira"] = tl;
+  </script>
+</template>
