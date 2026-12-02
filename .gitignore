@@ -7,3 +7,6 @@ hyperframes-preview/assets/
 hyperframes-preview/.hyperframes/
 node_modules/
 __pycache__/
+deliverables/work-*/
+deliverables/.*hf-transaction*/
+*.m4a
