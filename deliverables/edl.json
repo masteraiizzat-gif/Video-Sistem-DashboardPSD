@@ -1,0 +1,569 @@
+{
+ "total": 189.2,
+ "scenes": [
+  {
+   "id": "intro",
+   "num": "01",
+   "title": "Pembukaan",
+   "start": 0.0,
+   "end": 12.0,
+   "media": [
+    {
+     "kind": "v",
+     "src": 68.3,
+     "at": 0.0,
+     "dur": 2.6
+    },
+    {
+     "kind": "v",
+     "src": 150.0,
+     "at": 2.6,
+     "dur": 2.6
+    },
+    {
+     "kind": "v",
+     "src": 225.0,
+     "at": 5.2,
+     "dur": 2.8
+    }
+   ],
+   "vo": [
+    {
+     "line": 0,
+     "at": 0.5,
+     "dur": 6.111,
+     "text": "Macam mana nak rekod satu rawatan, semak bahagian kedai dan keluarkan resit?"
+    },
+    {
+     "line": 1,
+     "at": 7.0,
+     "dur": 3.306,
+     "text": "Jom saya tunjuk caranya dalam Dashboard PSD."
+    }
+   ],
+   "tags": [
+    {
+     "at": 5.3,
+     "end": 7.9,
+     "kind": "info",
+     "text": "Contoh rekod sedia ada · butiran pelanggan dikaburkan"
+    }
+   ]
+  },
+  {
+   "id": "dash",
+   "num": "02",
+   "title": "Baca Dashboard Operasi",
+   "start": 12.0,
+   "end": 32.0,
+   "media": [
+    {
+     "kind": "v",
+     "src": 1.0,
+     "at": 12.0,
+     "dur": 9.5
+    },
+    {
+     "kind": "v",
+     "src": 15.0,
+     "at": 21.5,
+     "dur": 8.0
+    },
+    {
+     "kind": "v",
+     "src": 55.0,
+     "at": 29.5,
+     "dur": 2.5
+    }
+   ],
+   "vo": [
+    {
+     "line": 0,
+     "at": 12.8,
+     "dur": 7.267,
+     "text": "Di Dashboard Operasi, kita boleh lihat bilangan pelanggan, jualan kasar, keuntungan kedai dan baki selepas potongan."
+    },
+    {
+     "line": 1,
+     "at": 23.0,
+     "dur": 3.196,
+     "text": "Gunakan pilihan hari untuk semak rekod mengikut tarikh."
+    }
+   ],
+   "tags": [
+    {
+     "at": 12.4,
+     "end": 32.0,
+     "kind": "info",
+     "text": "Data sebenar · nilai RM dikaburkan"
+    }
+   ]
+  },
+  {
+   "id": "rekod",
+   "num": "03",
+   "title": "Rekod Satu Transaksi",
+   "start": 32.0,
+   "end": 68.2,
+   "media": [
+    {
+     "kind": "v",
+     "src": 67.8,
+     "at": 32.0,
+     "dur": 12.2
+    },
+    {
+     "kind": "v",
+     "src": 80.0,
+     "at": 44.2,
+     "dur": 6.4
+    },
+    {
+     "kind": "v",
+     "src": 88.4,
+     "at": 50.6,
+     "dur": 2.2
+    },
+    {
+     "kind": "v",
+     "src": 108.6,
+     "at": 52.8,
+     "dur": 2.4
+    },
+    {
+     "kind": "v",
+     "src": 111.0,
+     "at": 55.2,
+     "dur": 2.0
+    },
+    {
+     "kind": "v",
+     "src": 130.9,
+     "at": 57.2,
+     "dur": 2.6
+    },
+    {
+     "kind": "v",
+     "src": 139.4,
+     "at": 59.8,
+     "dur": 5.0
+    },
+    {
+     "kind": "i",
+     "src": "still:rekod_bayar",
+     "at": 64.8,
+     "dur": 3.4
+    }
+   ],
+   "vo": [
+    {
+     "line": 0,
+     "at": 32.6,
+     "dur": 2.034,
+     "text": "Untuk mula, tekan Rekod Baru."
+    },
+    {
+     "line": 1,
+     "at": 35.0,
+     "dur": 2.169,
+     "text": "Pada telefon, tekan butang tambah."
+    },
+    {
+     "line": 2,
+     "at": 37.6,
+     "dur": 2.483,
+     "text": "Masukkan nombor telefon pelanggan."
+    },
+    {
+     "line": 3,
+     "at": 40.4,
+     "dur": 4.041,
+     "text": "Jika pelanggan sudah berdaftar, sistem akan mengenal pastinya."
+    },
+    {
+     "line": 6,
+     "at": 44.8,
+     "dur": 5.956,
+     "text": "Jika rawatan dibuat oleh dua terapis, pilih terapis yang betul untuk setiap item."
+    },
+    {
+     "line": 4,
+     "at": 51.0,
+     "dur": 1.437,
+     "text": "Pilih Rawatan Utama."
+    },
+    {
+     "line": 5,
+     "at": 55.4,
+     "dur": 3.957,
+     "text": "Masukkan Rawatan Kedua atau Add-On jika ada."
+    },
+    {
+     "line": 7,
+     "at": 60.4,
+     "dur": 6.953,
+     "text": "Kemudian pilih kaedah bayaran seperti tunai, QR DuitNow, pindahan bank atau TNG."
+    }
+   ],
+   "tags": [
+    {
+     "at": 35.0,
+     "end": 37.4,
+     "kind": "warn",
+     "text": "Perlu rakaman tambahan: butang + pada telefon"
+    },
+    {
+     "at": 37.9,
+     "end": 40.3,
+     "kind": "warn",
+     "text": "Perlu rakaman tambahan: taip no. telefon (data demo)"
+    },
+    {
+     "at": 40.5,
+     "end": 44.1,
+     "kind": "warn",
+     "text": "Perlu rakaman tambahan: pelanggan tetap dikenal pasti"
+    },
+    {
+     "at": 48.0,
+     "end": 50.5,
+     "kind": "warn",
+     "text": "Perlu rakaman tambahan: pilih terapis bagi setiap item"
+    },
+    {
+     "at": 58.0,
+     "end": 59.7,
+     "kind": "info",
+     "text": "Senarai Add-On dibuka · tiada Add-On dipilih dalam rakaman"
+    }
+   ]
+  },
+  {
+   "id": "semak",
+   "num": "04",
+   "title": "Semak Kiraan dan Simpan",
+   "start": 68.2,
+   "end": 108.7,
+   "media": [
+    {
+     "kind": "v",
+     "src": 144.4,
+     "at": 68.2,
+     "dur": 9.5
+    },
+    {
+     "kind": "i",
+     "src": "still:semak_hold",
+     "at": 77.7,
+     "dur": 26.3
+    },
+    {
+     "kind": "v",
+     "src": 153.9,
+     "at": 104.0,
+     "dur": 0.45
+    },
+    {
+     "kind": "i",
+     "src": "still:semak_simpan",
+     "at": 104.45,
+     "dur": 4.25
+    }
+   ],
+   "vo": [
+    {
+     "line": 0,
+     "at": 68.6,
+     "dur": 3.118,
+     "text": "Sebelum simpan, semak Jumlah, Kedai dan Baki."
+    },
+    {
+     "line": 1,
+     "at": 72.2,
+     "dur": 9.011,
+     "text": "Untuk contoh rawatan biasa bernilai seratus lima puluh ringgit, bahagian kedai ialah lima puluh ringgit dan bakinya seratus ringgit."
+    },
+    {
+     "line": 2,
+     "at": 81.8,
+     "dur": 7.321,
+     "text": "Rawatan utama dan kedua untuk terapis yang sama dikira bersama, manakala Add-On dikira satu persatu."
+    },
+    {
+     "line": 3,
+     "at": 89.6,
+     "dur": 6.421,
+     "text": "Untuk Outcall, bahagian kedai ialah dua puluh ringgit sekali bagi setiap tempahan."
+    },
+    {
+     "line": 4,
+     "at": 96.5,
+     "dur": 7.241,
+     "text": "Sihir dan Santau serta Kursus Urutan diisi secara manual, dengan bahagian kedai sifar."
+    },
+    {
+     "line": 5,
+     "at": 104.4,
+     "dur": 3.319,
+     "text": "Selepas semuanya betul, tekan Simpan."
+    }
+   ],
+   "tags": [
+    {
+     "at": 105.1,
+     "end": 108.7,
+     "kind": "warn",
+     "text": "Perlu rakaman tambahan: Simpan berjaya & rekod baru muncul"
+    }
+   ]
+  },
+  {
+   "id": "resit",
+   "num": "05",
+   "title": "Keluarkan Resit",
+   "start": 108.7,
+   "end": 123.7,
+   "media": [
+    {
+     "kind": "v",
+     "src": 205.0,
+     "at": 108.7,
+     "dur": 15.0
+    }
+   ],
+   "vo": [
+    {
+     "line": 0,
+     "at": 109.1,
+     "dur": 5.843,
+     "text": "Untuk keluarkan resit, cari transaksi yang baru disimpan dan tekan ikon resit."
+    },
+    {
+     "line": 1,
+     "at": 115.5,
+     "dur": 6.66,
+     "text": "Dari situ, resit boleh dicetak sebagai PDF atau dihantar melalui WhatsApp kepada pelanggan."
+    }
+   ],
+   "tags": [
+    {
+     "at": 109.0,
+     "end": 123.7,
+     "kind": "info",
+     "text": "Contoh rekod sedia ada · nama & telefon pelanggan dikaburkan"
+    },
+    {
+     "at": 115.5,
+     "end": 123.7,
+     "kind": "warn",
+     "text": "Perlu rakaman tambahan: paparan resit, Cetak/PDF & WhatsApp"
+    }
+   ]
+  },
+  {
+   "id": "gaji",
+   "num": "06",
+   "title": "Slip Gaji dan Laporan",
+   "start": 123.7,
+   "end": 147.7,
+   "media": [
+    {
+     "kind": "v",
+     "src": 282.9,
+     "at": 123.7,
+     "dur": 0.65
+    },
+    {
+     "kind": "i",
+     "src": "still:gaji_top",
+     "at": 124.35,
+     "dur": 1.75
+    },
+    {
+     "kind": "v",
+     "src": 287.3,
+     "at": 126.1,
+     "dur": 5.9
+    },
+    {
+     "kind": "i",
+     "src": "still:gaji_slip",
+     "at": 132.0,
+     "dur": 8.7
+    },
+    {
+     "kind": "v",
+     "src": 230.0,
+     "at": 140.7,
+     "dur": 7.0
+    }
+   ],
+   "vo": [
+    {
+     "line": 0,
+     "at": 124.1,
+     "dur": 5.809,
+     "text": "Untuk urusan gaji, buka tab Gaji dan pilih tempoh yang berkenaan."
+    },
+    {
+     "line": 1,
+     "at": 130.4,
+     "dur": 6.108,
+     "text": "Buka Slip, masukkan elaun atau potongan jika ada, kemudian tekan Simpan Gaji."
+    },
+    {
+     "line": 2,
+     "at": 136.9,
+     "dur": 3.144,
+     "text": "Slip boleh dicetak atau disimpan sebagai PDF."
+    },
+    {
+     "line": 3,
+     "at": 140.7,
+     "dur": 5.36,
+     "text": "Untuk laporan, buka menu Eksport dan pilih Google Sheet, Excel atau PDF."
+    }
+   ],
+   "tags": [
+    {
+     "at": 124.35,
+     "end": 126.1,
+     "kind": "info",
+     "text": "Nilai gaji dikaburkan"
+    },
+    {
+     "at": 126.1,
+     "end": 140.6,
+     "kind": "info",
+     "text": "Nilai gaji dikaburkan"
+    },
+    {
+     "at": 130.5,
+     "end": 140.6,
+     "kind": "warn",
+     "text": "Perlu rakaman tambahan: Slip → elaun/potongan → Simpan Gaji → Cetak/PDF"
+    },
+    {
+     "at": 141.1,
+     "end": 147.7,
+     "kind": "warn",
+     "text": "Perlu rakaman tambahan: menu Eksport dibuka"
+    }
+   ]
+  },
+  {
+   "id": "katalog",
+   "num": "07",
+   "title": "Katalog dan Tetapan Pengurus",
+   "start": 147.7,
+   "end": 165.7,
+   "media": [
+    {
+     "kind": "v",
+     "src": 268.15,
+     "at": 147.7,
+     "dur": 2.85
+    },
+    {
+     "kind": "v",
+     "src": 282.0,
+     "at": 150.55,
+     "dur": 1.0
+    },
+    {
+     "kind": "i",
+     "src": "still:kat_top",
+     "at": 151.55,
+     "dur": 1.95
+    },
+    {
+     "kind": "i",
+     "src": "still:tet_top",
+     "at": 153.5,
+     "dur": 4.8
+    },
+    {
+     "kind": "i",
+     "src": "still:tet_pin",
+     "at": 158.3,
+     "dur": 7.4
+    }
+   ],
+   "vo": [
+    {
+     "line": 0,
+     "at": 148.1,
+     "dur": 4.936,
+     "text": "Pengurus boleh mengemas kini perkhidmatan dan harga di Urus Katalog."
+    },
+    {
+     "line": 1,
+     "at": 153.5,
+     "dur": 4.514,
+     "text": "Senarai terapis dan kaedah bayaran boleh diselaraskan di Tetapan."
+    },
+    {
+     "line": 2,
+     "at": 158.4,
+     "dur": 2.331,
+     "text": "Perubahan ini memerlukan PIN pengurus."
+    },
+    {
+     "line": 3,
+     "at": 161.2,
+     "dur": 3.196,
+     "text": "Kemas kini harga tidak mengubah transaksi lama."
+    }
+   ],
+   "tags": [
+    {
+     "at": 151.1,
+     "end": 153.4,
+     "kind": "warn",
+     "text": "Perlu rakaman tambahan: masukkan PIN & borang Urus Katalog"
+    },
+    {
+     "at": 153.9,
+     "end": 158.2,
+     "kind": "warn",
+     "text": "Perlu rakaman tambahan: butang Simpan Tetapan"
+    },
+    {
+     "at": 158.5,
+     "end": 165.7,
+     "kind": "info",
+     "text": "Nombor PIN & proses reset tidak dipaparkan"
+    }
+   ]
+  },
+  {
+   "id": "tutup",
+   "num": "08",
+   "title": "Kelebihan dan Penutup",
+   "start": 165.7,
+   "end": 189.2,
+   "media": [],
+   "vo": [
+    {
+     "line": 0,
+     "at": 166.3,
+     "dur": 7.676,
+     "text": "Bila transaksi direkod di satu tempat, staf lebih mudah semak kiraan, sediakan resit dan rujuk semula rekod."
+    },
+    {
+     "line": 1,
+     "at": 174.5,
+     "dur": 7.799,
+     "text": "Pengurus pula boleh menyemak jualan serta menyediakan slip gaji dan laporan daripada sistem yang sama."
+    },
+    {
+     "line": 2,
+     "at": 182.8,
+     "dur": 5.334,
+     "text": "Dashboard PSD, untuk urusan harian Akademi dan Pusat Rawatan Pak Su Den."
+    }
+   ],
+   "tags": []
+  }
+ ]
+}

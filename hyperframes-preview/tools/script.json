@@ -1,0 +1,41 @@
+[
+ {"id":"intro","title":"Pembukaan","target":12,"lines":[
+  ["Macam mana nak rekod satu rawatan, semak bahagian kedai dan keluarkan resit?",null],
+  ["Jom saya tunjuk caranya dalam Dashboard PSD.","Jom saya tunjuk caranya dalam Dashbod Pi Es Di."]]},
+ {"id":"dash","title":"Baca Dashboard Operasi","target":23,"lines":[
+  ["Di Dashboard Operasi, kita boleh lihat bilangan pelanggan, jualan kasar, keuntungan kedai dan baki selepas potongan.","Di Dashbod Operasi, kita boleh lihat bilangan pelanggan, jualan kasar, keuntungan kedai dan baki selepas potongan."],
+  ["Gunakan pilihan hari untuk semak rekod mengikut tarikh.",null]]},
+ {"id":"rekod","title":"Rekod Satu Transaksi","target":45,"lines":[
+  ["Untuk mula, tekan Rekod Baru.",null],
+  ["Pada telefon, tekan butang tambah.",null],
+  ["Masukkan nombor telefon pelanggan.",null],
+  ["Jika pelanggan sudah berdaftar, sistem akan mengenal pastinya.",null],
+  ["Pilih Rawatan Utama.",null],
+  ["Masukkan Rawatan Kedua atau Add-On jika ada.","Masukkan Rawatan Kedua atau Ed On jika ada."],
+  ["Jika rawatan dibuat oleh dua terapis, pilih terapis yang betul untuk setiap item.",null],
+  ["Kemudian pilih kaedah bayaran seperti tunai, QR DuitNow, pindahan bank atau TNG.","Kemudian pilih kaedah bayaran seperti tunai, Kiu Ar Duit Nau, pindahan bank atau Ti En Ji."]]},
+ {"id":"semak","title":"Semak Kiraan dan Simpan","target":33,"lines":[
+  ["Sebelum simpan, semak Jumlah, Kedai dan Baki.",null],
+  ["Untuk contoh rawatan biasa bernilai seratus lima puluh ringgit, bahagian kedai ialah lima puluh ringgit dan bakinya seratus ringgit.",null],
+  ["Rawatan utama dan kedua untuk terapis yang sama dikira bersama, manakala Add-On dikira satu persatu.","Rawatan utama dan kedua untuk terapis yang sama dikira bersama, manakala Ed On dikira satu persatu."],
+  ["Untuk Outcall, bahagian kedai ialah dua puluh ringgit sekali bagi setiap tempahan.","Untuk Aut-kol, bahagian kedai ialah dua puluh ringgit sekali bagi setiap tempahan."],
+  ["Sihir dan Santau serta Kursus Urutan diisi secara manual, dengan bahagian kedai sifar.",null],
+  ["Selepas semuanya betul, tekan Simpan.",null]]},
+ {"id":"resit","title":"Keluarkan Resit","target":20,"lines":[
+  ["Untuk keluarkan resit, cari transaksi yang baru disimpan dan tekan ikon resit.",null],
+  ["Dari situ, resit boleh dicetak sebagai PDF atau dihantar melalui WhatsApp kepada pelanggan.","Dari situ, resit boleh dicetak sebagai Pi Di Ef atau dihantar melalui Wats Ap kepada pelanggan."]]},
+ {"id":"gaji","title":"Slip Gaji dan Laporan","target":35,"lines":[
+  ["Untuk urusan gaji, buka tab Gaji dan pilih tempoh yang berkenaan.",null],
+  ["Buka Slip, masukkan elaun atau potongan jika ada, kemudian tekan Simpan Gaji.",null],
+  ["Slip boleh dicetak atau disimpan sebagai PDF.","Slip boleh dicetak atau disimpan sebagai Pi Di Ef."],
+  ["Untuk laporan, buka menu Eksport dan pilih Google Sheet, Excel atau PDF.","Untuk laporan, buka menu Eksport dan pilih Gugel Syit, Eksel atau Pi Di Ef."]]},
+ {"id":"katalog","title":"Katalog dan Tetapan Pengurus","target":19,"lines":[
+  ["Pengurus boleh mengemas kini perkhidmatan dan harga di Urus Katalog.",null],
+  ["Senarai terapis dan kaedah bayaran boleh diselaraskan di Tetapan.",null],
+  ["Perubahan ini memerlukan PIN pengurus.","Perubahan ini memerlukan pin pengurus."],
+  ["Kemas kini harga tidak mengubah transaksi lama.",null]]},
+ {"id":"tutup","title":"Kelebihan dan Penutup","target":18,"lines":[
+  ["Bila transaksi direkod di satu tempat, staf lebih mudah semak kiraan, sediakan resit dan rujuk semula rekod.",null],
+  ["Pengurus pula boleh menyemak jualan serta menyediakan slip gaji dan laporan daripada sistem yang sama.",null],
+  ["Dashboard PSD, untuk urusan harian Akademi dan Pusat Rawatan Pak Su Den.","Dashbod Pi Es Di, untuk urusan harian Akademi dan Pusat Rawatan Pak Su Den."]]}
+]

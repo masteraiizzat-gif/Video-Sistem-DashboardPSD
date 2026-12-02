@@ -1,0 +1,9 @@
+# Media & data derived from the private recording: never commit (public repo)
+*.mp4
+*.wav
+*.png
+*.jpg
+hyperframes-preview/assets/
+hyperframes-preview/.hyperframes/
+node_modules/
+__pycache__/

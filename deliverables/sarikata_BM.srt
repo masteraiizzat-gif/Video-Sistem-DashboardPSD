@@ -1,0 +1,144 @@
+1
+00:00:00,500 --> 00:00:06,861
+Macam mana nak rekod satu rawatan, semak bahagian kedai dan keluarkan resit?
+
+2
+00:00:07,000 --> 00:00:10,556
+Jom saya tunjuk caranya dalam Dashboard PSD.
+
+3
+00:00:12,800 --> 00:00:16,445
+Di Dashboard Operasi, kita boleh lihat bilangan pelanggan,
+
+4
+00:00:16,465 --> 00:00:20,317
+jualan kasar, keuntungan kedai dan baki selepas potongan.
+
+5
+00:00:23,000 --> 00:00:26,446
+Gunakan pilihan hari untuk semak rekod mengikut tarikh.
+
+6
+00:00:32,600 --> 00:00:34,884
+Untuk mula, tekan Rekod Baru.
+
+7
+00:00:35,000 --> 00:00:37,419
+Pada telefon, tekan butang tambah.
+
+8
+00:00:37,600 --> 00:00:40,333
+Masukkan nombor telefon pelanggan.
+
+9
+00:00:40,400 --> 00:00:44,691
+Jika pelanggan sudah berdaftar, sistem akan mengenal pastinya.
+
+10
+00:00:44,800 --> 00:00:50,980
+Jika rawatan dibuat oleh dua terapis, pilih terapis yang betul untuk setiap item.
+
+11
+00:00:51,000 --> 00:00:52,687
+Pilih Rawatan Utama.
+
+12
+00:00:55,400 --> 00:00:59,607
+Masukkan Rawatan Kedua atau Add-On jika ada.
+
+13
+00:01:00,400 --> 00:01:07,603
+Kemudian pilih kaedah bayaran seperti tunai, QR DuitNow, pindahan bank atau TNG.
+
+14
+00:01:08,600 --> 00:01:11,968
+Sebelum simpan, semak Jumlah, Kedai dan Baki.
+
+15
+00:01:12,200 --> 00:01:16,514
+Untuk contoh rawatan biasa bernilai seratus lima puluh ringgit,
+
+16
+00:01:16,534 --> 00:01:21,461
+bahagian kedai ialah lima puluh ringgit dan bakinya seratus ringgit.
+
+17
+00:01:21,800 --> 00:01:26,439
+Rawatan utama dan kedua untuk terapis yang sama dikira bersama,
+
+18
+00:01:26,459 --> 00:01:29,371
+manakala Add-On dikira satu persatu.
+
+19
+00:01:29,600 --> 00:01:36,271
+Untuk Outcall, bahagian kedai ialah dua puluh ringgit sekali bagi setiap tempahan.
+
+20
+00:01:36,500 --> 00:01:43,991
+Sihir dan Santau serta Kursus Urutan diisi secara manual, dengan bahagian kedai sifar.
+
+21
+00:01:44,400 --> 00:01:47,969
+Selepas semuanya betul, tekan Simpan.
+
+22
+00:01:49,100 --> 00:01:55,193
+Untuk keluarkan resit, cari transaksi yang baru disimpan dan tekan ikon resit.
+
+23
+00:01:55,500 --> 00:02:02,410
+Dari situ, resit boleh dicetak sebagai PDF atau dihantar melalui WhatsApp kepada pelanggan.
+
+24
+00:02:04,100 --> 00:02:10,159
+Untuk urusan gaji, buka tab Gaji dan pilih tempoh yang berkenaan.
+
+25
+00:02:10,400 --> 00:02:16,758
+Buka Slip, masukkan elaun atau potongan jika ada, kemudian tekan Simpan Gaji.
+
+26
+00:02:16,900 --> 00:02:20,294
+Slip boleh dicetak atau disimpan sebagai PDF.
+
+27
+00:02:20,700 --> 00:02:26,310
+Untuk laporan, buka menu Eksport dan pilih Google Sheet, Excel atau PDF.
+
+28
+00:02:28,100 --> 00:02:33,286
+Pengurus boleh mengemas kini perkhidmatan dan harga di Urus Katalog.
+
+29
+00:02:33,500 --> 00:02:38,264
+Senarai terapis dan kaedah bayaran boleh diselaraskan di Tetapan.
+
+30
+00:02:38,400 --> 00:02:40,981
+Perubahan ini memerlukan PIN pengurus.
+
+31
+00:02:41,200 --> 00:02:44,646
+Kemas kini harga tidak mengubah transaksi lama.
+
+32
+00:02:46,300 --> 00:02:49,006
+Bila transaksi direkod di satu tempat,
+
+33
+00:02:49,026 --> 00:02:54,226
+staf lebih mudah semak kiraan, sediakan resit dan rujuk semula rekod.
+
+34
+00:02:54,500 --> 00:02:58,573
+Pengurus pula boleh menyemak jualan serta menyediakan
+
+35
+00:02:58,593 --> 00:03:02,549
+slip gaji dan laporan daripada sistem yang sama.
+
+36
+00:03:02,800 --> 00:03:08,384
+Dashboard PSD, untuk urusan harian Akademi dan Pusat Rawatan Pak Su Den.
+

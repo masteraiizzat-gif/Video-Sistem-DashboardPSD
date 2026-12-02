@@ -1,0 +1,49 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff}
+.chap{position:absolute;left:160px;top:34px;height:52px;display:flex;align-items:center;gap:16px}
+.chap .n{width:52px;height:52px;border-radius:14px;background:#1D4ED8;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;color:#fff}
+.chap .t{font-weight:700;font-size:34px;letter-spacing:-0.01em}
+.brand{position:absolute;right:160px;top:46px;font-size:22px;font-weight:700;color:#7DD3FC;letter-spacing:.04em}
+.win{position:absolute;left:160px;top:104px;width:1600px;height:732px;overflow:hidden;border-radius:18px;background:#020817;box-shadow:0 0 0 2px rgba(125,211,252,.28),0 24px 60px rgba(0,0,0,.45)}
+.cam{position:absolute;left:0;top:0;width:1600px;height:732px}
+.cam .media{position:absolute;left:0;top:0;width:1600px;height:732px;object-fit:contain}
+.hl{position:absolute;border:3px solid #7DD3FC;border-radius:12px;opacity:0;box-shadow:0 0 0 4000px rgba(2,8,23,.50),0 0 22px rgba(125,211,252,.55)}
+.hl .lb{position:absolute;left:-3px;bottom:100%;margin-bottom:10px;white-space:nowrap;background:#7DD3FC;color:#0B1B3A;font-weight:700;font-size:28px;padding:6px 14px;border-radius:10px}
+.hl.below .lb{bottom:auto;top:100%;margin-top:8px;margin-bottom:0}
+.ring{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:4px solid #fff;opacity:0;box-shadow:0 0 18px rgba(125,211,252,.9)}
+.tag{position:absolute;left:184px;padding:10px 18px;border-radius:12px;font-size:28px;font-weight:700;opacity:0;max-width:1450px}
+.tag.warn{top:124px;background:rgba(120,53,15,.92);border:2px solid #F59E0B;color:#FDE68A}
+.tag.info{top:770px;background:rgba(11,27,58,.9);border:1px solid rgba(125,211,252,.55);color:#BAE6FD;font-size:28px;font-weight:400}
+.card{position:absolute;width:380px;padding:22px 24px;border-radius:16px;background:rgba(8,20,48,.95);border:1px solid rgba(96,165,250,.6);box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0}
+.card.left{left:182px;top:190px}.card.right{left:1360px;top:190px}
+.card.leftlow{left:182px;top:300px}.card.center{left:420px;top:150px;width:1080px;padding:30px 40px}.card.rightlow{left:1360px;top:300px}
+.card .h{font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7DD3FC;margin-bottom:12px}
+.card .it{font-size:30px;line-height:1.28;margin:12px 0;opacity:0;padding-left:30px;position:relative}
+.card .it:before{content:"";position:absolute;left:0;top:11px;width:14px;height:14px;border-radius:4px;background:#3B82F6}
+.card .it small{font-size:28px;color:#BAE6FD}
+</style>
+  <div id="root" data-composition-id="resit" data-width="1920" data-height="1080" data-duration="15.0">
+    <div class="chap"><div class="n">05</div><div class="t">Keluarkan Resit</div></div><div class="brand">CARA GUNA DASHBOARD PSD</div><div class="win"><div class="cam" id="resit-cam" data-layout-allow-overflow><video id="resit-m0" class="clip media" src="assets/psd_clean.mp4" data-start="0.0" data-duration="15.0" data-media-start="205.0" data-track-index="0" muted playsinline></video><!-- sumber 205.00s–220.00s --><div id="resit-hl0" class="hl" style="left:138px;top:520px;width:1310px;height:66px"><div class="lb">Transaksi tersimpan</div></div><div id="resit-hl1" class="hl" style="left:1308px;top:535px;width:36px;height:36px"><div class="lb">Ikon resit</div></div></div></div><div id="resit-tg0" class="tag info">● Contoh rekod sedia ada · nama &amp; telefon pelanggan dikaburkan</div><div id="resit-tg1" class="tag warn">⚠ Perlu rakaman tambahan: paparan resit, Cetak/PDF &amp; WhatsApp</div><div id="resit-c0" class="card leftlow"><div class="h">Pilihan resit</div><div id="resit-c0i0" class="it">Cetak sebagai PDF</div><div id="resit-c0i1" class="it">Hantar melalui WhatsApp kepada pelanggan</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#resit-hl0",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},0.8);
+    tl.to("#resit-hl0",{opacity:0,duration:0.2,ease:"power2.in"},2.10);
+    tl.fromTo("#resit-hl1",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},3.4);
+    tl.to("#resit-hl1",{opacity:0,duration:0.2,ease:"power2.in"},10.60);
+    tl.set("#resit-cam",{x:0,y:0,scale:1,transformOrigin:"0 0"},0);
+    tl.to("#resit-cam",{x:-20.8,y:-25.7,scale:1.035,duration:0.9,ease:"power2.inOut"},0.3);
+    tl.to("#resit-cam",{x:-1600.0,y:-732.0,scale:2.0,duration:1.0,ease:"power2.inOut"},2.4);
+    tl.to("#resit-cam",{x:-20.8,y:-25.7,scale:1.035,duration:1.0,ease:"power2.inOut"},11.0);
+    tl.fromTo("#resit-tg0",{opacity:0,y:-6},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.3);
+    tl.to("#resit-tg0",{opacity:0,duration:0.2},14.78);
+    tl.fromTo("#resit-tg1",{opacity:0,y:-6},{opacity:1,y:0,duration:0.25,ease:"power2.out"},6.8);
+    tl.to("#resit-tg1",{opacity:0,duration:0.2},14.78);
+    tl.fromTo("#resit-c0",{opacity:0,x:-12},{opacity:1,x:0,duration:0.3,ease:"power2.out"},6.9);
+    tl.fromTo("#resit-c0i0",{opacity:0,y:8},{opacity:1,y:0,duration:0.3,ease:"power2.out"},7.6);
+    tl.fromTo("#resit-c0i1",{opacity:0,y:8},{opacity:1,y:0,duration:0.3,ease:"power2.out"},10.4);
+    tl.to("#resit-c0",{opacity:0,duration:0.22},14.75);
+    window.__timelines["resit"] = tl;
+  </script>
+</template>

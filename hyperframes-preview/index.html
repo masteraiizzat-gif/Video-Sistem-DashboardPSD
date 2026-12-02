@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0B1B3A; }
+      #bg { position: absolute; inset: 0; background: linear-gradient(180deg, #0D2148 0%, #0B1B3A 60%, #081430 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="189.2" data-width="1920" data-height="1080" data-fps="30">
+      <div id="bg"></div>
+            <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0.00" data-duration="12.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="dash" data-composition-id="dash" data-composition-src="compositions/dash.html" data-start="12.00" data-duration="20.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="rekod" data-composition-id="rekod" data-composition-src="compositions/rekod.html" data-start="32.00" data-duration="36.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="semak" data-composition-id="semak" data-composition-src="compositions/semak.html" data-start="68.20" data-duration="40.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="resit" data-composition-id="resit" data-composition-src="compositions/resit.html" data-start="108.70" data-duration="15.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="gaji" data-composition-id="gaji" data-composition-src="compositions/gaji.html" data-start="123.70" data-duration="24.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="katalog" data-composition-id="katalog" data-composition-src="compositions/katalog.html" data-start="147.70" data-duration="18.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="tutup" data-composition-id="tutup" data-composition-src="compositions/tutup.html" data-start="165.70" data-duration="23.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="189.2" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080"></div>
+            <audio id="vo-intro-0" src="assets/vo/intro_0.wav" data-start="0.50" data-duration="6.11" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-intro-1" src="assets/vo/intro_1.wav" data-start="7.00" data-duration="3.31" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-0" src="assets/sfx/click.wav" data-start="1.80" data-duration="0.09" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="vo-dash-0" src="assets/vo/dash_0.wav" data-start="12.80" data-duration="7.27" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-dash-1" src="assets/vo/dash_1.wav" data-start="23.00" data-duration="3.20" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-rekod-0" src="assets/vo/rekod_0.wav" data-start="32.60" data-duration="2.03" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-rekod-1" src="assets/vo/rekod_1.wav" data-start="35.00" data-duration="2.17" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-rekod-2" src="assets/vo/rekod_2.wav" data-start="37.60" data-duration="2.48" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-rekod-3" src="assets/vo/rekod_3.wav" data-start="40.40" data-duration="4.04" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-rekod-6" src="assets/vo/rekod_6.wav" data-start="44.80" data-duration="5.96" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-rekod-4" src="assets/vo/rekod_4.wav" data-start="51.00" data-duration="1.44" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-rekod-5" src="assets/vo/rekod_5.wav" data-start="55.40" data-duration="3.96" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-rekod-7" src="assets/vo/rekod_7.wav" data-start="60.40" data-duration="6.95" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-1" src="assets/sfx/click.wav" data-start="34.30" data-duration="0.09" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-2" src="assets/sfx/click.wav" data-start="47.40" data-duration="0.09" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-3" src="assets/sfx/click.wav" data-start="51.30" data-duration="0.09" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-4" src="assets/sfx/click.wav" data-start="57.75" data-duration="0.09" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="vo-semak-0" src="assets/vo/semak_0.wav" data-start="68.60" data-duration="3.12" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-semak-1" src="assets/vo/semak_1.wav" data-start="72.20" data-duration="9.01" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-semak-2" src="assets/vo/semak_2.wav" data-start="81.80" data-duration="7.32" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-semak-3" src="assets/vo/semak_3.wav" data-start="89.60" data-duration="6.42" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-semak-4" src="assets/vo/semak_4.wav" data-start="96.50" data-duration="7.24" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-semak-5" src="assets/vo/semak_5.wav" data-start="104.40" data-duration="3.32" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-5" src="assets/sfx/click.wav" data-start="105.10" data-duration="0.09" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="vo-resit-0" src="assets/vo/resit_0.wav" data-start="109.10" data-duration="5.84" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-resit-1" src="assets/vo/resit_1.wav" data-start="115.50" data-duration="6.66" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-gaji-0" src="assets/vo/gaji_0.wav" data-start="124.10" data-duration="5.81" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-gaji-1" src="assets/vo/gaji_1.wav" data-start="130.40" data-duration="6.11" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-gaji-2" src="assets/vo/gaji_2.wav" data-start="136.90" data-duration="3.14" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-gaji-3" src="assets/vo/gaji_3.wav" data-start="140.70" data-duration="5.36" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-6" src="assets/sfx/click.wav" data-start="124.25" data-duration="0.09" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="vo-katalog-0" src="assets/vo/katalog_0.wav" data-start="148.10" data-duration="4.94" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-katalog-1" src="assets/vo/katalog_1.wav" data-start="153.50" data-duration="4.51" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-katalog-2" src="assets/vo/katalog_2.wav" data-start="158.40" data-duration="2.33" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-katalog-3" src="assets/vo/katalog_3.wav" data-start="161.20" data-duration="3.20" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-7" src="assets/sfx/click.wav" data-start="151.05" data-duration="0.09" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-8" src="assets/sfx/click.wav" data-start="153.60" data-duration="0.09" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="vo-tutup-0" src="assets/vo/tutup_0.wav" data-start="166.30" data-duration="7.68" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-tutup-1" src="assets/vo/tutup_1.wav" data-start="174.50" data-duration="7.80" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-tutup-2" src="assets/vo/tutup_2.wav" data-start="182.80" data-duration="5.33" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
