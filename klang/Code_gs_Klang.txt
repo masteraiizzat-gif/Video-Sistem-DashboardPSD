@@ -1,0 +1,628 @@
+/**
+ * =====================================================================
+ *  DATABASE PUSAT RAWATAN PAK SU DEN — CAWANGAN KLANG  (versi 5)
+ *  Google Apps Script — tampal SELURUH fail ini ke dalam Code.gs
+ *  pada Google Sheet KLANG (bukan Google Sheet cawangan asal).
+ * =====================================================================
+ *  Helaian yang dicipta secara automatik:
+ *   - Rekod : semua rekod pelanggan yang aktif (SEMUA medan disimpan)
+ *   - Arkib : rekod yang dipadam (tidak pernah dibuang terus)
+ *   - Log   : sejarah setiap simpanan / padam (untuk pemulihan)
+ *   - Gaji  : rekod gaji pekerja (elaun, potongan, gaji bersih, status)
+ *   - Katalog : senarai rawatan & pakej (diurus dari sistem, dilindungi PIN)
+ *   - Tetapan : kategori, senarai terapis & kaedah bayaran
+ *   - Dashboard PSD / Laporan Transaksi / Laporan Gaji :
+ *             laporan berformat yang dibina semula setiap kali butang
+ *             "Google Sheet" ditekan dalam sistem (BUKAN data asal).
+ *
+ *  Ciri keselamatan data:
+ *   - Semua medan disimpan; medan baru akan menambah lajur secara automatik.
+ *   - Tarikh, masa & no. telefon disimpan sebagai TEKS (tiada tukar format,
+ *     sifar di hadapan no. telefon kekal).
+ *   - LockService: dua peranti simpan serentak tidak akan bertindih.
+ *   - Rekod dipadam dipindah ke "Arkib", bukan dibuang.
+ *   - Backup harian automatik ke Google Drive (jalankan pasangBackupHarian sekali).
+ * =====================================================================
+ */
+
+const TZ = 'Asia/Kuala_Lumpur';
+const SHEET_REKOD = 'Rekod';
+const SHEET_ARKIB = 'Arkib';
+const SHEET_LOG = 'Log';
+const HEADERS = [
+  'id', 'date', 'time', 'name', 'phone',
+  'therapy1', 'therapy2', 'treatment1', 'treatment2', 'addon', 'addon2',
+  'notes', 'price', 'shopProfit', 'therapy', 'treatment', 'createdAt', 'updatedAt'
+];
+const ARKIB_HEADERS = HEADERS.concat(['deletedAt']);
+const LOG_HEADERS = ['masa', 'tindakan', 'id', 'nama', 'data'];
+const SHEET_GAJI = 'Gaji';
+const GAJI_HEADERS = [
+  'id', 'pekerja', 'dari', 'hingga', 'sesi', 'jumlahTransaksi', 'keuntunganKedai', 'gajiKasar',
+  'elaun', 'potongan', 'keteranganPotongan', 'gajiBersih', 'catatan', 'status', 'createdAt', 'updatedAt'
+];
+const NUMBER_FIELDS = ['price', 'shopProfit', 'balance', 'sesi', 'jumlahTransaksi', 'keuntunganKedai', 'gajiKasar', 'elaun', 'potongan', 'gajiBersih'];
+// Helaian data asal — laporan TIDAK BOLEH menulis ke helaian ini
+const SHEET_KATALOG = 'Katalog';
+const SHEET_TETAPAN = 'Tetapan';
+const KATALOG_HEADERS = ['id', 'cat', 'name', 'variant', 'detail', 'price', 'min', 'max', 'rule', 'fixedProfit', 'hot', 'addonOnly', 'active', 'aliases', 'sort', 'updatedAt'];
+const TETAPAN_HEADERS = ['id', 'key', 'value', 'updatedAt'];
+const PROTECTED_SHEETS = [SHEET_REKOD, SHEET_ARKIB, SHEET_LOG, SHEET_GAJI, SHEET_KATALOG, SHEET_TETAPAN];
+const VERSION = 5;
+// Pengenalan cawangan — sistem web Klang hanya menerima database dengan nilai ini
+const CAWANGAN = 'klang';
+// Maklumat peribadi pekerja — TIDAK dihantar kepada umum; hanya selepas PIN pengurus disahkan
+const PRIVATE_EMP_FIELDS = ['noKP', 'tarikhLahir', 'jantina', 'warganegara', 'telefon', 'emel', 'alamat', 'bank', 'noAkaun', 'namaAkaun',
+  'noKWSP', 'noPERKESO', 'noCukai', 'warisNama', 'warisHubungan', 'warisTelefon', 'catatan'];
+const REKOD_OPTS = { sheet: SHEET_REKOD, headers: HEADERS, archive: SHEET_ARKIB, archiveHeaders: ARKIB_HEADERS, normalize: true, label: 'SIMPAN' };
+const GAJI_OPTS = { sheet: SHEET_GAJI, headers: GAJI_HEADERS, archive: null, normalize: false, label: 'SIMPAN GAJI' };
+
+const BACKUP_FOLDER = 'Backup Database Pak Su Den Klang';
+const BACKUP_KEEP = 30; // simpan 30 salinan terkini
+
+/* =====================================================================
+   1. API (dipanggil oleh sistem web)
+   ===================================================================== */
+function doGet(e) {
+  const action = (e && e.parameter && e.parameter.action) || 'ping';
+  try {
+    if (action === 'ping') return json_({ ok: true, version: VERSION, time: new Date().toISOString() });
+    if (action === 'config') return json_(Object.assign({ ok: true, version: VERSION }, loadConfig_()));
+    if (action === 'gaji') return json_({ ok: true, version: VERSION, entries: readTable_(ensureSheet_(SHEET_GAJI, GAJI_HEADERS)).rows });
+    if (action === 'sync') {
+      const db = loadDb_();
+      return json_({ ok: true, version: VERSION, records: db.records, deleted: db.deletedIds });
+    }
+    throw new Error('Permintaan tidak dikenali: ' + action);
+  } catch (err) {
+    return json_({ ok: false, error: String((err && err.message) || err) });
+  }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(30000);
+    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    let result;
+    // Tolak data daripada sistem cawangan lain supaya rekod tidak bercampur
+    if (!body || body.cawangan !== CAWANGAN) throw new Error('Database ini khas untuk cawangan Klang.');
+    if (body && body.action === 'batch' && Array.isArray(body.changes)) {
+      result = applyChanges_(body.changes);
+    } else if (body && body.action === 'gaji_batch' && Array.isArray(body.entries)) {
+      const changes = body.entries.filter(r => r && r.id != null).map(r => ({ id: String(r.id), record: r }));
+      const res = applyChanges_(changes, GAJI_OPTS);
+      return json_({ ok: true, version: VERSION, saved: res.saved, entries: readTable_(ensureSheet_(SHEET_GAJI, GAJI_HEADERS)).rows });
+    } else if (body && body.action === 'config_pin') {
+      setPin_(body.newPin, body.oldPin);
+      return json_({ ok: true, version: VERSION, hasPin: true });
+    } else if (body && body.action === 'config_verify') {
+      checkPin_(body.pin);
+      return json_({ ok: true, version: VERSION });
+    } else if (body && body.action === 'config_save') {
+      checkPin_(body.pin);
+      saveConfig_(body);
+      return json_(Object.assign({ ok: true, version: VERSION }, loadConfig_(true)));
+    } else if (body && body.action === 'config_private') {
+      checkPin_(body.pin);
+      return json_(Object.assign({ ok: true, version: VERSION }, loadConfig_(true)));
+    } else if (body && body.action === 'report' && body.report) {
+      const sheets = buildReport_(body.report);
+      return json_({ ok: true, version: VERSION, url: sheets.length ? sheets[0].url : SpreadsheetApp.getActiveSpreadsheet().getUrl(), sheets: sheets });
+    } else {
+      throw new Error('Format permintaan tidak sah.');
+    }
+    const db = loadDb_();
+    return json_({ ok: true, version: VERSION, saved: result.saved, removed: result.removed, records: db.records, deleted: db.deletedIds });
+  } catch (err) {
+    return json_({ ok: false, error: String((err && err.message) || err) });
+  } finally {
+    try { lock.releaseLock(); } catch (x) {}
+  }
+}
+
+/* =====================================================================
+   2. FUNGSI UNTUK DIJALANKAN SECARA MANUAL (dari editor Apps Script)
+   ===================================================================== */
+
+/** Langkah 1: Jalankan SEKALI untuk menyediakan helaian database. */
+function setup() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ss.setSpreadsheetTimeZone(TZ);
+  ensureSheet_(SHEET_REKOD, HEADERS);
+  ensureSheet_(SHEET_ARKIB, ARKIB_HEADERS);
+  ensureSheet_(SHEET_LOG, LOG_HEADERS);
+  ensureSheet_(SHEET_GAJI, GAJI_HEADERS);
+  ensureSheet_(SHEET_KATALOG, KATALOG_HEADERS);
+  ensureSheet_(SHEET_TETAPAN, TETAPAN_HEADERS);
+  const def = ss.getSheetByName('Sheet1') || ss.getSheetByName('Helaian1');
+  if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
+  Logger.log('Database siap. Helaian: Rekod, Arkib, Log, Gaji, Katalog, Tetapan.');
+}
+
+/** Langkah 2 (disyorkan): Pasang backup automatik setiap hari jam 2 pagi. */
+function pasangBackupHarian() {
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'backupHarian')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('backupHarian').timeBased().everyDays(1).atHour(2).create();
+  backupHarian();
+  Logger.log('Backup harian dipasang. Salinan disimpan dalam folder Drive: ' + BACKUP_FOLDER);
+}
+
+/** Membuat salinan penuh spreadsheet ke Google Drive. */
+function backupHarian() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const folders = DriveApp.getFoldersByName(BACKUP_FOLDER);
+  const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(BACKUP_FOLDER);
+  const stamp = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HHmm');
+  DriveApp.getFileById(ss.getId()).makeCopy('Backup PSD Klang ' + stamp, folder);
+
+  const files = [];
+  const it = folder.getFiles();
+  while (it.hasNext()) files.push(it.next());
+  files.sort((a, b) => b.getDateCreated() - a.getDateCreated());
+  files.slice(BACKUP_KEEP).forEach(f => f.setTrashed(true));
+}
+
+/* =====================================================================
+   3. LOGIK DATABASE
+   ===================================================================== */
+function loadDb_() {
+  const rekod = readTable_(ensureSheet_(SHEET_REKOD, HEADERS));
+  const arkib = readTable_(ensureSheet_(SHEET_ARKIB, ARKIB_HEADERS));
+  const active = new Set(rekod.rows.map(r => String(r.id)));
+  const deletedIds = Array.from(new Set(arkib.rows.map(r => String(r.id)))).filter(id => !active.has(id));
+  return { records: rekod.rows, deletedIds: deletedIds };
+}
+
+function applyChanges_(changes, opts) {
+  opts = opts || REKOD_OPTS;
+  const sheet = ensureSheet_(opts.sheet, opts.headers);
+  const table = readTable_(sheet);
+  const index = new Map(table.rows.map((r, i) => [String(r.id), i]));
+  const now = new Date().toISOString();
+  const logs = [];
+  const toRemove = new Set();
+  let saved = 0;
+
+  changes.forEach(ch => {
+    const id = String(ch && ch.id != null ? ch.id : '').trim();
+    if (!id) return;
+    if (ch.record === null) { if (index.has(id)) toRemove.add(id); return; }
+    if (!ch.record || typeof ch.record !== 'object') return;
+    toRemove.delete(id);
+
+    const incoming = opts.normalize ? normalizeRecord_(ch.record) : Object.assign({}, ch.record);
+    let target;
+    if (index.has(id)) {
+      target = table.rows[index.get(id)];
+    } else {
+      target = { id: id, createdAt: incoming.createdAt || now };
+      table.rows.push(target);
+      index.set(id, table.rows.length - 1);
+    }
+
+    let changed = false;
+    Object.keys(incoming).forEach(k => {
+      if (k === 'id' || k === 'updatedAt') return;
+      let v = incoming[k];
+      if (v === undefined) return;
+      if (v !== null && typeof v === 'object') v = JSON.stringify(v);
+      if (v === null) v = '';
+      if (String(target[k] == null ? '' : target[k]) !== String(v)) changed = true;
+      target[k] = v;
+      if (table.headers.indexOf(k) === -1) table.headers.push(k);
+    });
+    if (changed || !target.updatedAt) {
+      target.updatedAt = now;
+      saved++;
+      logs.push([now, opts.label, id, String(target.name || target.pekerja || ''), JSON.stringify(target)]);
+    }
+  });
+
+  const removed = [];
+  if (toRemove.size) {
+    table.rows = table.rows.filter(r => {
+      if (toRemove.has(String(r.id))) { removed.push(r); return false; }
+      return true;
+    });
+  }
+
+  writeTable_(sheet, table);
+
+  if (removed.length && opts.archive) {
+    const arkibSheet = ensureSheet_(opts.archive, opts.archiveHeaders);
+    const arkib = readTable_(arkibSheet);
+    removed.forEach(r => {
+      const copy = Object.assign({}, r, { deletedAt: now });
+      Object.keys(copy).forEach(k => { if (arkib.headers.indexOf(k) === -1) arkib.headers.push(k); });
+      arkib.rows.push(copy);
+      logs.push([now, 'PADAM', String(r.id), String(r.name || ''), JSON.stringify(r)]);
+    });
+    writeTable_(arkibSheet, arkib);
+  }
+
+  appendLog_(logs);
+  return { saved: saved, removed: removed.length };
+}
+
+/** Seragamkan rekod: tarikh YYYY-MM-DD, masa HH:mm, medan lama → medan baru. */
+function normalizeRecord_(rec) {
+  const r = Object.assign({}, rec);
+  if (r.date != null) r.date = normDate_(r.date);
+  if (r.time != null) r.time = normTime_(r.time);
+  if (isBlank_(r.therapy1) && !isBlank_(r.therapy)) r.therapy1 = r.therapy;
+  if (isBlank_(r.treatment1) && !isBlank_(r.treatment)) r.treatment1 = r.treatment;
+  return r;
+}
+
+function normDate_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, TZ, 'yyyy-MM-dd');
+  const s = String(v).trim();
+  if (/^\d{4}-\d{2}-\d{2}T.*(Z|[+-]\d{2}:?\d{2})$/.test(s)) {
+    const d = new Date(s);
+    if (!isNaN(d)) return Utilities.formatDate(d, TZ, 'yyyy-MM-dd');
+  }
+  return s;
+}
+
+function normTime_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, TZ, 'HH:mm');
+  const s = String(v).trim();
+  if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+    const d = new Date(s);
+    if (!isNaN(d)) return Utilities.formatDate(d, TZ, 'HH:mm');
+  }
+  return s;
+}
+
+function isBlank_(v) { return v === undefined || v === null || String(v).trim() === ''; }
+
+/* =====================================================================
+   4. BACA / TULIS HELAIAN
+   ===================================================================== */
+function readTable_(sheet) {
+  const lastRow = sheet.getLastRow();
+  const lastCol = sheet.getLastColumn();
+  if (lastRow < 1 || lastCol < 1) return { headers: [], rows: [] };
+  const values = sheet.getRange(1, 1, lastRow, lastCol).getValues();
+  const headers = values[0].map(h => String(h).trim());
+  while (headers.length && !headers[headers.length - 1]) headers.pop();
+
+  const rows = [];
+  for (let i = 1; i < values.length; i++) {
+    const row = values[i];
+    if (row.every(c => c === '' || c === null)) continue;
+    const obj = {};
+    headers.forEach((h, c) => {
+      if (!h) return;
+      let v = row[c];
+      if (v instanceof Date) {
+        v = h === 'date' ? Utilities.formatDate(v, TZ, 'yyyy-MM-dd')
+          : h === 'time' ? Utilities.formatDate(v, TZ, 'HH:mm')
+          : v.toISOString();
+      }
+      obj[h] = v;
+    });
+    if (isBlank_(obj.id)) {
+      // Baris ditaip manual tanpa id — beri id tetap supaya tidak hilang
+      const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(row));
+      obj.id = 'manual-' + digest.map(b => ((b + 256) % 256).toString(16).padStart(2, '0')).join('').slice(0, 12);
+    }
+    obj.id = String(obj.id);
+    rows.push(obj);
+  }
+  return { headers: headers, rows: rows };
+}
+
+function writeTable_(sheet, table) {
+  const headers = table.headers;
+  const data = [headers].concat(table.rows.map(r => headers.map(h => toCell_(r[h], h))));
+  ensureSize_(sheet, data.length, headers.length);
+
+  const range = sheet.getRange(1, 1, data.length, headers.length);
+  range.setNumberFormats(data.map((row, i) => headers.map(h => (i > 0 && NUMBER_FIELDS.indexOf(h) !== -1) ? '0.00' : '@')));
+  range.setValues(data);
+
+  // Kosongkan baris lama yang berlebihan (selepas data baru ditulis — tiada risiko kehilangan)
+  const lastRow = sheet.getLastRow();
+  if (lastRow > data.length) {
+    sheet.getRange(data.length + 1, 1, lastRow - data.length, Math.max(sheet.getLastColumn(), 1)).clearContent();
+  }
+  styleHeader_(sheet, headers.length);
+  SpreadsheetApp.flush();
+}
+
+function toCell_(v, header) {
+  if (v === undefined || v === null) return '';
+  if (NUMBER_FIELDS.indexOf(header) !== -1) {
+    const n = parseFloat(v);
+    return isNaN(n) ? String(v) : n;
+  }
+  return typeof v === 'object' ? JSON.stringify(v) : String(v);
+}
+
+function ensureSheet_(name, headers) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(name);
+  if (!sh) sh = ss.insertSheet(name);
+  if (sh.getLastRow() === 0) {
+    ensureSize_(sh, 2, headers.length);
+    sh.getRange(1, 1, 1, headers.length).setNumberFormat('@').setValues([headers]);
+    styleHeader_(sh, headers.length);
+  } else {
+    const lastCol = Math.max(sh.getLastColumn(), 1);
+    const existing = sh.getRange(1, 1, 1, lastCol).getValues()[0].map(h => String(h).trim());
+    while (existing.length && !existing[existing.length - 1]) existing.pop();
+    const missing = headers.filter(h => existing.indexOf(h) === -1);
+    if (missing.length) {
+      ensureSize_(sh, 1, existing.length + missing.length);
+      sh.getRange(1, existing.length + 1, 1, missing.length).setNumberFormat('@').setValues([missing]);
+      styleHeader_(sh, existing.length + missing.length);
+    }
+  }
+  return sh;
+}
+
+function ensureSize_(sheet, rows, cols) {
+  if (sheet.getMaxRows() < rows) sheet.insertRowsAfter(sheet.getMaxRows(), rows - sheet.getMaxRows());
+  if (sheet.getMaxColumns() < cols) sheet.insertColumnsAfter(sheet.getMaxColumns(), cols - sheet.getMaxColumns());
+}
+
+function styleHeader_(sheet, cols) {
+  sheet.getRange(1, 1, 1, cols)
+    .setFontWeight('bold').setFontColor('#ffffff').setBackground('#0a2463')
+    .setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sheet.setFrozenRows(1);
+}
+
+function appendLog_(logs) {
+  if (!logs.length) return;
+  const sh = ensureSheet_(SHEET_LOG, LOG_HEADERS);
+  const start = sh.getLastRow() + 1;
+  ensureSize_(sh, start + logs.length - 1, LOG_HEADERS.length);
+  const range = sh.getRange(start, 1, logs.length, LOG_HEADERS.length);
+  range.setNumberFormat('@');
+  range.setValues(logs.map(l => l.map(v => String(v).slice(0, 49000))));
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(Object.assign({ cawangan: CAWANGAN }, obj))).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* =====================================================================
+   5. LAPORAN GOOGLE SHEET (dibina oleh butang "Google Sheet" dalam sistem)
+   ---------------------------------------------------------------------
+   Laporan ditulis ke helaian BERASINGAN (cth. "Dashboard PSD").
+   Helaian data asal (Rekod, Arkib, Log, Gaji) tidak disentuh.
+   ===================================================================== */
+const REP_NAVY = '#0a2463', REP_BLUE = '#1565d8', REP_MUTED = '#5b6b88', REP_BORDER = '#d5dfee';
+const REP_FMT = { rm: '"RM"#,##0.00', int: '0', pct: '0.0%', num: '#,##0.00', text: '@' };
+
+function buildReport_(report) {
+  if (!report || !Array.isArray(report.sheets) || !report.sheets.length) throw new Error('Laporan tidak sah.');
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const out = [];
+  report.sheets.forEach(def => {
+    const name = String(def.name || 'Laporan').trim().slice(0, 90);
+    if (PROTECTED_SHEETS.indexOf(name) !== -1) throw new Error('Nama helaian dilindungi: ' + name);
+    const sh = ss.getSheetByName(name) || ss.insertSheet(name);
+    resetReportSheet_(sh);
+    const tables = def.tables || [];
+    const maxCols = Math.max(12, ...tables.map(t => (t.headers || []).length + (t.chart ? 9 : 0)));
+    ensureSize_(sh, 60, maxCols + 2);
+    const widths = def.widths || [];
+    for (let c = 1; c <= maxCols + 2; c++) sh.setColumnWidth(c, widths[c - 1] || 120);
+
+    // Tajuk
+    sh.getRange(1, 1).setValue(String(report.title || 'PUSAT RAWATAN PAK SU DEN CAWANGAN KLANG')).setFontSize(18).setFontWeight('bold').setFontColor(REP_NAVY);
+    sh.getRange(2, 1).setValue(String(def.subtitle || report.subtitle || '')).setFontSize(12).setFontWeight('bold').setFontColor(REP_BLUE);
+    sh.getRange(3, 1).setValue('Dijana: ' + Utilities.formatDate(new Date(), TZ, 'dd/MM/yyyy HH:mm') + '  ·  Dashboard PSD Klang').setFontSize(9).setFontStyle('italic').setFontColor(REP_MUTED);
+    sh.setRowHeight(1, 34);
+    let row = 5;
+
+    // Kad KPI (2 lajur setiap kad)
+    if (def.kpis && def.kpis.length) {
+      def.kpis.slice(0, 6).forEach((k, i) => {
+        const col = 1 + i * 2;
+        const color = k.color || REP_BLUE;
+        sh.getRange(row, col, 1, 2).merge().setValue(String(k.label || '')).setFontSize(9).setFontWeight('bold').setFontColor(REP_MUTED).setBackground(k.bg || '#e8f0fd');
+        sh.getRange(row + 1, col, 1, 2).merge().setValue(Number(k.value) || 0).setNumberFormat(REP_FMT[k.fmt] || '0').setFontSize(16).setFontWeight('bold').setFontColor(color).setBackground(k.bg || '#e8f0fd').setHorizontalAlignment('left');
+        sh.getRange(row + 2, col, 1, 2).merge().setValue(String(k.sub || '')).setFontSize(8).setFontStyle('italic').setFontColor(REP_MUTED).setBackground(k.bg || '#e8f0fd');
+        sh.getRange(row, col, 1, 2).setBorder(true, null, null, null, null, null, color, SpreadsheetApp.BorderStyle.SOLID_THICK);
+      });
+      sh.setRowHeight(row + 1, 34);
+      row += 4;
+    }
+    tables.forEach(t => { row = writeReportTable_(sh, row, t); });
+    out.push({ name: name, url: ss.getUrl() + '#gid=' + sh.getSheetId() });
+  });
+  SpreadsheetApp.flush();
+  return out;
+}
+
+function resetReportSheet_(sh) {
+  sh.getCharts().forEach(c => sh.removeChart(c));
+  sh.getBandings().forEach(b => b.remove());
+  sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns()).breakApart();
+  sh.clear();
+  sh.setFrozenRows(0);
+  sh.setHiddenGridlines(true);
+}
+
+function writeReportTable_(sh, row, t) {
+  const headers = (t.headers || []).map(String);
+  const n = headers.length;
+  if (!n) return row;
+  const rows = Array.isArray(t.rows) ? t.rows : [];
+  const fmts = t.formats || [];
+  ensureSize_(sh, row + rows.length + 30, n + 12);
+
+  sh.getRange(row, 1).setValue(String(t.title || '')).setFontSize(12).setFontWeight('bold').setFontColor(REP_NAVY);
+  const start = row + 1;
+  sh.getRange(start, 1, 1, n).setNumberFormat('@').setValues([headers])
+    .setFontWeight('bold').setFontColor('#ffffff').setBackground(REP_NAVY)
+    .setHorizontalAlignment('center').setVerticalAlignment('middle').setWrap(true);
+  sh.setRowHeight(start, 34);
+  if (!rows.length) {
+    sh.getRange(start + 1, 1).setValue('Tiada data untuk tempoh ini.').setFontStyle('italic').setFontColor(REP_MUTED);
+    return start + 4;
+  }
+
+  const data = rows.map(r => headers.map((h, j) => {
+    const f = fmts[j], v = r[j];
+    if (f === 'rm' || f === 'int' || f === 'pct' || f === 'num') { const x = parseFloat(v); return isNaN(x) ? 0 : x; }
+    return v === null || v === undefined ? '' : String(v);
+  }));
+  const body = sh.getRange(start + 1, 1, data.length, n);
+  body.setNumberFormats(data.map(() => headers.map((h, j) => REP_FMT[fmts[j]] || '@')));
+  body.setValues(data).setFontSize(10).setVerticalAlignment('middle').setWrap(true);
+  headers.forEach((h, j) => {
+    const f = fmts[j];
+    const align = (f === 'rm' || f === 'num') ? 'right' : (f === 'int' || f === 'pct') ? 'center' : 'left';
+    sh.getRange(start + 1, j + 1, data.length, 1).setHorizontalAlignment(align);
+  });
+
+  let end = start + data.length;
+  const totals = Array.isArray(t.totals) ? t.totals : [];
+  if (totals.length) {
+    end += 1;
+    sh.getRange(end, 1, 1, n).setFontWeight('bold').setFontColor('#ffffff');
+    if (totals.indexOf(0) === -1) sh.getRange(end, 1).setValue('JUMLAH');
+    totals.forEach(j => {
+      sh.getRange(end, j + 1).setFormulaR1C1('=SUM(R[-' + data.length + ']C:R[-1]C)')
+        .setNumberFormat(REP_FMT[fmts[j]] || '0').setHorizontalAlignment('right');
+    });
+  }
+  const band = sh.getRange(start, 1, end - start + 1, n).applyRowBanding(SpreadsheetApp.BandingTheme.BLUE, true, totals.length > 0);
+  band.setHeaderRowColor(REP_NAVY).setFirstRowColor('#ffffff').setSecondRowColor('#f6f9fe');
+  if (totals.length) band.setFooterRowColor(REP_NAVY);
+  sh.getRange(start, 1, end - start + 1, n).setBorder(true, true, true, true, true, true, REP_BORDER, SpreadsheetApp.BorderStyle.SOLID);
+
+  let next = end + 3;
+  if (t.chart && typeof t.chart.value === 'number') {
+    const c = t.chart, h = c.height || 320;
+    const chart = sh.newChart()
+      .setChartType(c.type === 'bar' ? Charts.ChartType.BAR : Charts.ChartType.COLUMN)
+      .addRange(sh.getRange(start, (c.label || 0) + 1, data.length + 1, 1))
+      .addRange(sh.getRange(start, c.value + 1, data.length + 1, 1))
+      .setNumHeaders(1)
+      .setPosition(start, n + 2, 8, 0)
+      .setOption('title', String(c.title || ''))
+      .setOption('legend', { position: 'none' })
+      .setOption('colors', [REP_BLUE])
+      .setOption('width', c.width || 620)
+      .setOption('height', h)
+      .build();
+    sh.insertChart(chart);
+    next = Math.max(next, start + Math.ceil(h / 21) + 2);
+  }
+  return next;
+}
+
+/* =====================================================================
+   6. KATALOG & TETAPAN (diurus dari sistem — dilindungi PIN pengurus)
+   ---------------------------------------------------------------------
+   • PIN disimpan sebagai hash dalam Script Properties (bukan teks biasa).
+   • PIN pertama dicipta dari sistem. Jika terlupa PIN, jalankan
+     resetPIN() dari editor Apps Script, kemudian cipta PIN baru.
+   ===================================================================== */
+const PIN_PROP = 'PSD_ADMIN_PIN_HASH';
+
+function pinHash_(pin) {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'psd-admin:' + String(pin));
+  return bytes.map(b => ((b + 256) % 256).toString(16).padStart(2, '0')).join('');
+}
+function hasPin_() { return !!PropertiesService.getScriptProperties().getProperty(PIN_PROP); }
+function checkPin_(pin) {
+  const stored = PropertiesService.getScriptProperties().getProperty(PIN_PROP);
+  if (!stored) throw new Error('PIN pengurus belum dicipta.');
+  if (!pin || pinHash_(pin) !== stored) throw new Error('PIN salah.');
+}
+function setPin_(newPin, oldPin) {
+  if (!/^\d{4,8}$/.test(String(newPin || ''))) throw new Error('PIN mesti 4 hingga 8 digit nombor.');
+  if (hasPin_()) checkPin_(oldPin);
+  PropertiesService.getScriptProperties().setProperty(PIN_PROP, pinHash_(newPin));
+  appendLog_([[new Date().toISOString(), 'TUKAR PIN', '-', '-', '']]);
+}
+/** Jalankan dari editor Apps Script jika terlupa PIN pengurus. */
+function resetPIN() {
+  PropertiesService.getScriptProperties().deleteProperty(PIN_PROP);
+  Logger.log('PIN dipadam. Cipta PIN baru dari sistem (tab Tetapan).');
+}
+
+function loadConfig_(includePrivate) {
+  const rows = readTable_(ensureSheet_(SHEET_KATALOG, KATALOG_HEADERS)).rows;
+  const settings = {};
+  readTable_(ensureSheet_(SHEET_TETAPAN, TETAPAN_HEADERS)).rows.forEach(r => {
+    try { settings[String(r.key)] = JSON.parse(String(r.value)); } catch (e) { /* abaikan nilai rosak */ }
+  });
+  if (!includePrivate && Array.isArray(settings.therapists)) settings.therapists = settings.therapists.map(publicEmployee_);
+  return { catalog: rows, settings: settings, hasPin: hasPin_(), privateIncluded: !!includePrivate };
+}
+/** Buang maklumat peribadi (No. KP, bank, alamat, dll.) daripada profil pekerja untuk paparan umum. */
+function publicEmployee_(t) {
+  if (!t || typeof t !== 'object') return t;
+  const o = {};
+  Object.keys(t).forEach(k => { if (PRIVATE_EMP_FIELDS.indexOf(k) === -1 && k !== 'hasPrivate') o[k] = t[k]; });
+  if (PRIVATE_EMP_FIELDS.some(k => t[k] !== undefined && t[k] !== '')) o.hasPrivate = true;
+  return o;
+}
+
+function saveConfig_(body) {
+  const now = new Date().toISOString();
+  const logs = [];
+  if (Array.isArray(body.catalog)) {
+    const ids = {};
+    const rows = body.catalog.map((c, i) => {
+      const id = String(c.id || '').trim();
+      if (!id || ids[id]) throw new Error('ID perkhidmatan tidak sah atau berganda: ' + id);
+      ids[id] = true;
+      return {
+        id: id, cat: String(c.cat || ''), name: String(c.name || ''), variant: String(c.variant || ''), detail: String(c.detail || ''),
+        price: c.price === null || c.price === undefined ? '' : c.price, min: c.min === null || c.min === undefined ? '' : c.min,
+        max: c.max === null || c.max === undefined ? '' : c.max, rule: String(c.rule || 'normal'),
+        fixedProfit: c.fixedProfit === null || c.fixedProfit === undefined ? '' : c.fixedProfit,
+        hot: c.hot ? 'Ya' : '', addonOnly: c.addonOnly ? 'Ya' : '', active: c.active === false ? 'Tidak' : 'Ya',
+        aliases: (c.aliases || []).join(' | '), sort: i + 1, updatedAt: now
+      };
+    });
+    if (!rows.length) throw new Error('Katalog kosong tidak dibenarkan.');
+    const sheet = ensureSheet_(SHEET_KATALOG, KATALOG_HEADERS);
+    const old = readTable_(sheet);
+    writeTable_(sheet, { headers: old.headers.length ? old.headers : KATALOG_HEADERS, rows: rows });
+    logs.push([now, 'KATALOG', '-', rows.length + ' perkhidmatan', JSON.stringify(rows).slice(0, 45000)]);
+  }
+  if (body.settings && typeof body.settings === 'object') {
+    const sheet = ensureSheet_(SHEET_TETAPAN, TETAPAN_HEADERS);
+    const table = readTable_(sheet);
+    const byKey = {};
+    table.rows.forEach(r => { byKey[String(r.key)] = r; });
+    Object.keys(body.settings).forEach(k => {
+      let incoming = body.settings[k];
+      if (k === 'therapists' && Array.isArray(incoming)) {
+        // Medan peribadi yang TIDAK dihantar dikekalkan daripada simpanan lama (tiada data hilang)
+        let old = [];
+        try { old = byKey[k] ? JSON.parse(String(byKey[k].value)) : []; } catch (e) { old = []; }
+        incoming = incoming.map(t => {
+          if (!t || typeof t !== 'object') return t;
+          const prev = old.find(o => o && o.name === t.name) || {};
+          const merged = Object.assign({}, t);
+          delete merged.hasPrivate;
+          PRIVATE_EMP_FIELDS.forEach(f => { if (!(f in t) && prev[f] !== undefined) merged[f] = prev[f]; });
+          return merged;
+        });
+      }
+      const value = JSON.stringify(incoming);
+      if (byKey[k]) { byKey[k].value = value; byKey[k].updatedAt = now; }
+      else { const r = { id: 'set-' + k, key: k, value: value, updatedAt: now }; table.rows.push(r); byKey[k] = r; }
+      logs.push([now, 'TETAPAN', k, '', value.slice(0, 45000)]);
+    });
+    table.rows.forEach(r => { r.id = 'set-' + r.key; });
+    if (!table.headers.length) table.headers = TETAPAN_HEADERS.slice();
+    writeTable_(sheet, table);
+  }
+  appendLog_(logs);
+}
+
