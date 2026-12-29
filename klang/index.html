@@ -1570,6 +1570,65 @@
         .receipt .r-head img { width: 100%; max-width: 260px; height: auto; padding: 0; border-radius: 4px; background: none; }
         .ps-head img, .doc-head img { width: 170px; height: auto; padding: 0; border-radius: 4px; background: none; }
         @media (max-width: 640px) { .ps-head img, .doc-head img { width: 130px; } }
+
+        /* ===== Aliran katalog & rawatan ===== */
+        /* Kunci skrol pada html (bukan body) supaya bar atas & menu tidak hilang di belakang borang */
+        html:has(.modal.active, .picker.active) { overflow: hidden; }
+        body { overflow: visible !important; overflow-x: clip !important; }
+        @media (min-width: 769px) { html { scrollbar-gutter: stable; } }
+        .slot { scroll-margin: 96px 0 160px; }
+        button, .svc-row { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+        .modal-content, .picker-list { overscroll-behavior: contain; }
+        .chip-row { overscroll-behavior-x: contain; }
+        .svc-row { cursor: pointer; }
+        .cat-section-head h3 { line-height: 1.3; }
+        .cat-section-head small { white-space: nowrap; }
+        .svc-group { padding: 14px 20px; }
+        .svc-row + .svc-group, .svc-group + .svc-group, .svc-group + .svc-row { border-top: 1px solid var(--border); }
+        .svc-group h4 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .875rem; font-weight: 600; }
+        .svc-group p { margin: 2px 0 0; font-size: .8rem; color: var(--muted); }
+        .var-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); gap: 8px; margin-top: 10px; }
+        .var-chip { display: grid; gap: 2px; justify-items: center; align-content: center; min-height: 52px; padding: 6px 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; transition: background .15s, border-color .15s; }
+        .var-chip span { font-size: .8rem; color: var(--text-soft); }
+        .var-chip b { font-size: .875rem; font-weight: 700; }
+        .var-chip.current { background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+        .var-chip:active, .pick-item:active, .svc-row:active { background: var(--primary-soft); }
+        @media (hover: hover) { .var-chip:hover { background: var(--primary-soft); border-color: var(--primary); } }
+        @media (hover: none) {
+            .pick-item:not(.current):not(:active):hover { background: transparent; border-color: transparent; }
+            .svc-row:not(:active):hover { background: transparent; }
+        }
+        .pick-item { min-height: 48px; }
+        .pick-item .pick-price i { color: var(--primary); }
+        .pick-group { padding: 11px 12px 12px; }
+        .pick-group > b { display: flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 600; color: var(--text); }
+        .pick-group > small { display: block; margin-top: 2px; font-size: .78rem; color: var(--muted); }
+        .slot-more { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+        .slot-more button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 10px; border: 1px dashed var(--border-strong); border-radius: 11px; background: none; color: var(--primary); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; }
+        :root:not([data-theme="dark"]) .slot-more button { color: var(--primary-600); }
+        .slot-more button:hover { border-color: var(--primary); background: var(--primary-soft); }
+        .slot-help { font-size: .78rem; color: var(--muted); }
+        .slot.just { animation: slotIn .9s ease; }
+        @keyframes slotIn { 0%, 40% { box-shadow: 0 0 0 4px var(--primary-soft); border-color: var(--primary); } 100% { box-shadow: none; } }
+        .picker.active .picker-panel { animation: rise .2s ease; }
+        @keyframes sheet { from { transform: translateY(40%); } to { transform: none; } }
+        @media (max-width: 768px) {
+            .modal.active > .modal-content, .picker.active > .picker-panel { animation: sheet .24s cubic-bezier(.2, .8, .2, 1); }
+            .cat-section-head small .u { display: none; }
+            [data-view-panel="katalog"] .page-head-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+            [data-view-panel="katalog"] .page-head h2 { font-size: 1.2rem; }
+            [data-view-panel="katalog"] .head-actions { width: auto; flex: 0 0 auto; }
+            [data-view-panel="katalog"] .head-actions .btn { width: auto; }
+            .cat-toolbar { top: var(--bar-h, 66px); margin: 8px -16px 8px; padding: 8px 16px 10px; gap: 8px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: var(--bg); }
+            .cat-toolbar .chip-row { margin: 0 -16px; padding: 0 16px; }
+            .picker-tools .chip-row { margin: 0 -20px; padding: 0 20px; }
+            .svc-group { padding: 12px 16px 14px; }
+        }
+        @media (max-width: 379px) {
+            [data-view-panel="katalog"] .page-head-inner { flex-wrap: nowrap; }
+            [data-view-panel="katalog"] .page-head h2 { font-size: 1.02rem; }
+            [data-view-panel="katalog"] .head-actions .btn { padding: 0 10px; font-size: .8rem; }
+        }
 </style>
 </head>
 <body class="loading">
@@ -1773,7 +1832,7 @@
         <div class="page-head-inner">
             <div>
                 <h2>Katalog Perkhidmatan</h2>
-                <p><b id="cat-total">0</b> perkhidmatan · <b id="cat-cats">0</b> kategori · <b id="cat-hot">0</b> hot request</p>
+                <p><b id="cat-total">0</b> perkhidmatan · <b id="cat-cats">0</b> kategori<span id="cat-hot-wrap" hidden> · <b id="cat-hot">0</b> hot request</span></p>
             </div>
             <div class="head-actions">
                 <button type="button" class="btn" id="cat-manage-btn" onclick="toggleCatalogEdit()"><i class="fas fa-lock"></i> Urus Katalog</button>
@@ -2040,7 +2099,7 @@
 </div>
 
 <!-- ================= MODAL BORANG TRANSAKSI ================= -->
-<div class="modal" id="modal" onclick="if (event.target === this) closeModal()">
+<div class="modal" id="modal" onclick="if (event.target === this) dismissModal()">
     <div class="modal-content tx-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-header">
             <div>
@@ -2155,14 +2214,14 @@
         <div class="picker-tools">
             <div class="search-wrap" style="max-width:none">
                 <i class="fas fa-search"></i>
-                <input type="search" class="cat-search" id="picker-q" placeholder="Taip untuk cari..." oninput="renderPicker()" autocomplete="off">
+                <input type="search" class="cat-search" id="picker-q" aria-label="Cari rawatan" placeholder="Cari nama atau harga" enterkeyhint="search" onkeydown="onPickerKey(event)" oninput="onPickerSearch()" autocomplete="off">
             </div>
             <div class="chip-row" id="picker-cats"></div>
         </div>
         <div class="picker-list" id="picker-list"></div>
-        <div class="picker-foot">
+        <div class="picker-foot" id="picker-foot" hidden>
             <span id="picker-count"></span>
-            <button type="button" class="btn" onclick="pickService(null)"><i class="fas fa-eraser"></i> Kosongkan</button>
+            <button type="button" class="btn" onclick="pickService(null)"><i class="fas fa-xmark"></i> Buang pilihan</button>
         </div>
     </div>
 </div>
@@ -2481,17 +2540,25 @@ window.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
         closeMenus();
-        if (document.getElementById('pin-modal').classList.contains('active')) closePin(false);
-        else if (document.getElementById('tpicker').classList.contains('active')) closeTherapistPicker();
-        else if (document.getElementById('picker').classList.contains('active')) closePicker();
-        else if (document.getElementById('svc-modal').classList.contains('active')) closeServiceEditor();
-        else if (document.getElementById('catg-modal').classList.contains('active')) closeCategoryEditor();
-        else if (document.getElementById('resit-modal').classList.contains('active')) closeResit();
-        else if (document.getElementById('emp-modal').classList.contains('active')) closeEmployee();
-        else if (document.getElementById('work-modal').classList.contains('active')) closeWorkRecord();
-        else if (document.getElementById('slip-modal').classList.contains('active')) closeSlip();
-        else if (document.getElementById('modal').classList.contains('active')) closeModal();
+        const top = topOverlay();
+        if (top) top[1]();
     });
+    // Butang Kembali telefon menutup tetingkap paling atas, bukan meninggalkan sistem
+    const watch = new MutationObserver(armBack);
+    OVERLAYS.forEach(([id]) => watch.observe(document.getElementById(id), { attributes: true, attributeFilter: ['class'] }));
+    window.addEventListener('popstate', () => {
+        backArmed = false;
+        const top = topOverlay();
+        if (top) { top[1](); armBack(); }
+    });
+    const barHeight = () => document.documentElement.style.setProperty('--bar-h', document.querySelector('.topbar').offsetHeight + 'px');
+    barHeight();
+    window.addEventListener('resize', barHeight);
+    // Roda tetikus tidak lagi mengubah harga secara tidak sengaja
+    document.addEventListener('wheel', () => {
+        const el = document.activeElement;
+        if (el && el.type === 'number') el.blur();
+    }, { passive: true });
 
     try {
         const saved = localStorage.getItem(LOCAL_STATE_KEY);
@@ -2528,7 +2595,7 @@ function showView(view) {
     if (view === 'tetapan') { settingsDraft = null; renderSettings(); syncConfig(); }
     if (view === 'katalog') renderCatalog();
     if (view === 'dashboard') renderDayChart();
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function toggleTheme() {
@@ -3493,62 +3560,129 @@ function renderStats() {
    8. KATALOG PERKHIDMATAN (+ mod pengurus: tambah / edit tanpa koding)
    ================================================================= */
 let catEdit = false;
+const isTouch = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+// Tetingkap mengikut susunan paling atas dahulu
+const OVERLAYS = [
+    ['pin-modal', () => closePin(false)], ['tpicker', () => closeTherapistPicker()], ['picker', () => closePicker()],
+    ['svc-modal', () => closeServiceEditor()], ['catg-modal', () => closeCategoryEditor()], ['resit-modal', () => closeResit()],
+    ['emp-modal', () => closeEmployee()], ['work-modal', () => closeWorkRecord()], ['slip-modal', () => closeSlip()], ['modal', () => dismissModal()]
+];
+const topOverlay = () => OVERLAYS.find(([id]) => document.getElementById(id).classList.contains('active'));
+let backArmed = false;
+function armBack() {
+    if (backArmed || !topOverlay()) return;
+    try { history.pushState({ psd: 1 }, ''); backArmed = true; } catch (e) { /* tidak disokong */ }
+}
+// Nama kategori HURUF BESAR dipaparkan sebagai Huruf Besar Awal (data asal tidak diubah)
+const catName = name => /[a-z]/.test(name) ? name : name.toLowerCase()
+    .replace(/(^|[^a-z])([a-z])/g, (m, a, b) => a + b.toUpperCase())
+    .replace(/\b(Dan|Atau|Untuk)\b/g, m => m.toLowerCase()).replace(/\b(Vip|Psd)\b/g, m => m.toUpperCase());
+// Bawa cip yang dipilih ke tengah baris
+function centerChip(row) {
+    const el = row.querySelector('.active');
+    if (!el) return;
+    const a = el.getBoundingClientRect(), b = row.getBoundingClientRect();
+    row.scrollTo({ left: row.scrollLeft + a.left - b.left - (b.width - a.width) / 2, behavior: 'smooth' });
+}
+// Perkhidmatan sama nama, berlainan pilihan (cth Naked / Polish / Gel) dipaparkan sebagai satu baris
+function groupVariants(list) {
+    const out = [], byKey = {};
+    list.forEach(s => {
+        const key = s.variant && !isRange(s) && s.price != null ? [normKey(s.name), s.detail, ruleText(s), s.addonOnly].join('|') : null;
+        if (key && byKey[key]) byKey[key].push(s);
+        else { const g = [s]; if (key) byKey[key] = g; out.push(g); }
+    });
+    return out;
+}
+const variantChips = (g, call, current) => `<div class="var-row">${g.map(s =>
+    `<button type="button" class="var-chip ${current === s.id ? 'current' : ''}" onclick="${call}('${escapeHtml(s.id)}')" aria-label="${escapeHtml(svcLabel(s))} ${priceText(s)}"><span>${escapeHtml(s.variant)}</span><b>${priceText(s)}</b></button>`).join('')}</div>`;
 const ruleText = s =>
     s.rule === 'zero' ? 'Harga manual · Untung kedai RM0' :
     s.rule === 'outcall' ? 'Untung kedai RM20 / tempahan' :
     (s.rule === 'fixed' || s.rule === 'tambah') ? `Untung kedai ${fmtRM(s.fixedProfit ?? 10)} setiap item` : '';
 
+const searchText = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 function matchService(s, q) {
-    if (!q) return true;
-    return [s.id, s.name, s.variant, s.detail, ...(s.aliases || [])].join(' ').toLowerCase().includes(q);
+    const words = searchText(q || '').split(' ').filter(Boolean);
+    if (!words.length) return true;
+    const hay = searchText([s.id, s.name, s.variant, s.detail, s.price, catOf(s.cat).name, ...(s.aliases || [])].join(' '));
+    return words.every(w => hay.includes(w));
 }
 const allCats = () => [...CATEGORIES, EXTRA_CATEGORY];
 const shownCats = () => allCats().filter(c => c.key !== 'X' || SERVICES.some(s => s.extra));
 const catOf = key => allCats().find(c => c.key === key) || { key, name: key, icon: 'fa-tag' };
 
+function setCatFilter(key) {
+    catFilter = key;
+    document.getElementById('cat-search').value = '';
+    renderCatalog();
+    centerChip(document.getElementById('cat-chips'));
+    // Jika sudah skrol ke bawah, mula semula dari atas senarai kategori yang dipilih
+    const list = document.getElementById('cat-list').getBoundingClientRect(), bar = document.querySelector('.cat-toolbar').getBoundingClientRect();
+    if (list.top < bar.bottom) window.scrollTo({ top: window.scrollY + list.top - bar.bottom - 12, behavior: 'instant' });
+}
 function renderCatalog() {
     const visible = s => catEdit || s.active !== false;
     const main = SERVICES.filter(s => !s.extra && s.active !== false);
-    const q = document.getElementById('cat-search').value.trim().toLowerCase();
+    const q = document.getElementById('cat-search').value.trim();
+    const hot = main.filter(s => s.hot).length;
+    const countOf = key => SERVICES.filter(s => s.cat === key && s.active !== false).length;
+    const cats = shownCats();
+    const chipCats = cats.filter(c => catEdit || countOf(c.key));
+    if (catFilter !== 'all' && !(catFilter === 'hot' ? hot : chipCats.some(c => c.key === catFilter))) catFilter = 'all';
+    const filter = q ? 'all' : catFilter;   // carian sentiasa meliputi semua kategori
     document.getElementById('cat-total').textContent = main.length;
     document.getElementById('tab-cat-count').textContent = main.length;
-    document.getElementById('cat-cats').textContent = CATEGORIES.length;
-    document.getElementById('cat-hot').textContent = main.filter(s => s.hot).length;
+    document.getElementById('cat-cats').textContent = catEdit ? CATEGORIES.length : CATEGORIES.filter(c => countOf(c.key)).length;
+    document.getElementById('cat-hot').textContent = hot;
+    document.getElementById('cat-hot-wrap').hidden = !hot;
     document.getElementById('cat-admin-bar').hidden = !catEdit;
     const btn = document.getElementById('cat-manage-btn');
     btn.innerHTML = catEdit ? '<i class="fas fa-check"></i> Selesai' : '<i class="fas fa-lock"></i> Urus Katalog';
     btn.classList.toggle('btn-primary-solid', catEdit);
 
-    const cats = shownCats();
-    document.getElementById('cat-chips').innerHTML =
-        `<button type="button" class="cat-chip ${catFilter === 'all' ? 'active' : ''}" onclick="catFilter='all';renderCatalog()">Semua <span class="n">${main.length}</span></button>` +
-        `<button type="button" class="cat-chip ${catFilter === 'hot' ? 'active' : ''}" onclick="catFilter='hot';renderCatalog()">Hot request <span class="n">${main.filter(s => s.hot).length}</span></button>` +
-        cats.map(c => `<button type="button" class="cat-chip ${catFilter === c.key ? 'active' : ''}" onclick="catFilter='${c.key}';renderCatalog()">${escapeHtml(c.name)} <span class="n">${SERVICES.filter(s => s.cat === c.key && s.active !== false).length}</span></button>`).join('');
+    const chip = (key, label, n) => `<button type="button" class="cat-chip ${filter === key ? 'active' : ''}" aria-pressed="${filter === key}" onclick="setCatFilter('${key}')">${label} <span class="n">${n}</span></button>`;
+    setHtml(document.getElementById('cat-chips'), chip('all', 'Semua', main.length) + (hot ? chip('hot', 'Hot request', hot) : '') +
+        chipCats.map(c => chip(c.key, escapeHtml(catName(c.name)), countOf(c.key))).join(''));
 
     let html = '', sections = 0;
     cats.forEach(c => {
-        if (catFilter !== 'all' && catFilter !== 'hot' && catFilter !== c.key) return;
-        const list = SERVICES.filter(s => s.cat === c.key && visible(s) && matchService(s, q) && (catFilter !== 'hot' || s.hot));
+        if (filter !== 'all' && filter !== 'hot' && filter !== c.key) return;
+        const list = SERVICES.filter(s => s.cat === c.key && visible(s) && matchService(s, q) && (filter !== 'hot' || s.hot));
         if (!list.length) return;
         sections++;
-        html += `<section class="cat-section">
-            <div class="cat-section-head"><span class="ico"><i class="fas ${c.icon || 'fa-tag'}"></i></span><h3>${escapeHtml(c.name)}</h3><small>${c.key === 'X' ? 'Caj tambahan Add-On' : list.filter(s => s.active !== false).length + ' perkhidmatan'}</small></div>
-            ${list.map(s => {
-                const meta = [s.id, s.variant, s.detail, ruleText(s) || (isRange(s) ? 'Isi jumlah sebenar' : ''), s.addonOnly && c.key !== 'X' ? 'Add-On sahaja' : ''].filter(Boolean);
-                return `
-            <article class="svc-row ${s.active === false ? 'inactive' : ''}">
-                <div><h4>${escapeHtml(s.name)}${s.hot ? ' <span class="badge-hot">Hot request</span>' : ''}${s.active === false ? ' <span class="badge-off">Tidak aktif</span>' : ''}</h4><p>${meta.map(escapeHtml).join(' · ')}</p></div>
+        const metaOf = s => [s.detail, ruleText(s) || (isRange(s) ? 'Isi jumlah sebenar' : ''), s.addonOnly && c.key !== 'X' ? 'Add-On sahaja' : ''];
+        const row = s => {
+            const meta = [catEdit ? s.id : '', s.variant, ...metaOf(s)].filter(Boolean);
+            const id = escapeHtml(s.id), open = catEdit ? 'openServiceEditor' : 'openModal';
+            return `
+            <article class="svc-row ${s.active === false ? 'inactive' : ''}" onclick="if (!event.target.closest('button')) ${open}('${id}')">
+                <div><h4>${escapeHtml(s.name)}${s.hot ? ' <span class="badge-hot">Hot request</span>' : ''}${s.active === false ? ' <span class="badge-off">Tidak aktif</span>' : ''}</h4>${meta.length ? `<p>${meta.map(escapeHtml).join(' · ')}</p>` : ''}</div>
                 <span class="svc-price">${priceText(s)}</span>
-                ${catEdit ? `<button type="button" class="svc-edit" onclick="openServiceEditor('${s.id}')" aria-label="Edit ${escapeHtml(s.name)}"><i class="fas fa-pen"></i> <span>Edit</span></button>`
-                          : `<button type="button" class="svc-add" onclick="openModal('${s.id}')" aria-label="Rekod ${escapeHtml(s.name)}"><i class="fas fa-plus"></i> <span>Rekod</span></button>`}
-            </article>`; }).join('')}</section>`;
+                ${catEdit ? `<button type="button" class="svc-edit" onclick="openServiceEditor('${id}')" aria-label="Edit ${escapeHtml(svcLabel(s))}"><i class="fas fa-pen"></i> <span>Edit</span></button>`
+                          : `<button type="button" class="svc-add" onclick="openModal('${id}')" aria-label="Rekod ${escapeHtml(svcLabel(s))}"><i class="fas fa-plus"></i> <span>Rekod</span></button>`}
+            </article>`;
+        };
+        const group = g => {
+            const meta = metaOf(g[0]).filter(Boolean);
+            return `
+            <article class="svc-group">
+                <div><h4>${escapeHtml(g[0].name)}${g.some(s => s.hot) ? ' <span class="badge-hot">Hot request</span>' : ''}</h4>${meta.length ? `<p>${meta.map(escapeHtml).join(' · ')}</p>` : ''}</div>
+                ${variantChips(g, 'openModal')}
+            </article>`;
+        };
+        const n = list.filter(s => s.active !== false).length;
+        html += `<section class="cat-section">
+            <div class="cat-section-head"><span class="ico"><i class="fas ${c.icon || 'fa-tag'}"></i></span><h3>${escapeHtml(catName(c.name))}</h3><small>${c.key === 'X' ? 'Caj tambahan Add-On' : `${n}<span class="u"> perkhidmatan</span>`}</small></div>
+            ${(catEdit ? list.map(s => [s]) : groupVariants(list)).map(g => g.length > 1 ? group(g) : row(g[0])).join('')}</section>`;
     });
     if (html) html = `<div class="cat-columns ${sections < 2 ? 'single' : ''}">${html}</div>`;
-    document.getElementById('cat-list').innerHTML = html || (!SERVICES.length
+    setHtml(document.getElementById('cat-list'), html || (!SERVICES.length
         ? `<div class="cat-empty"><i class="fas fa-book-open" style="font-size:1.6rem;margin-bottom:10px;display:block"></i>Katalog masih kosong.<br>${catEdit ? 'Tekan <b>Kategori</b> untuk cipta kategori, kemudian <b>Tambah Perkhidmatan</b>.' : 'Tekan <b>Urus Katalog</b> untuk mula menambah kategori dan perkhidmatan.'}</div>` : '') ||
-        `<div class="cat-empty"><i class="fas fa-magnifying-glass" style="font-size:1.6rem;margin-bottom:10px;display:block"></i>Tiada perkhidmatan sepadan dengan carian.</div>`;
+        `<div class="cat-empty"><i class="fas fa-magnifying-glass" style="font-size:1.6rem;margin-bottom:10px;display:block"></i>Tiada perkhidmatan sepadan${q ? ` dengan “${escapeHtml(q)}”` : ''}.<br><button type="button" class="btn" style="margin-top:12px" onclick="setCatFilter('all')">Papar semua</button></div>`);
 }
-
+// Lukis semula hanya bila kandungan berubah, supaya skrin tidak berkelip semasa sync
+function setHtml(el, html) { if (el._html !== html) { el._html = html; el.innerHTML = html; } }
 async function toggleCatalogEdit() {
     if (catEdit) { catEdit = false; renderCatalog(); return; }
     if (!(await requireAdmin())) return;
@@ -3751,7 +3885,6 @@ function slotHtml(key, label, tag, item, placeholder, numLabel) {
         if (svc.rule === 'zero') note = `<div class="slot-note warn"><i class="fas fa-circle-info"></i>Isi jumlah sebenar. Julat rujukan ${priceText(svc)}. Keuntungan kedai RM0.</div>`;
         else if (svc.rule === 'outcall') note = `<div class="slot-note warn"><i class="fas fa-car"></i>Isi harga ikut kawasan (${priceText(svc)}). Keuntungan kedai RM20 tetap bagi setiap tempahan.</div>`;
         else if (range) note = `<div class="slot-note warn"><i class="fas fa-circle-info"></i>Isi jumlah sebenar. Julat ${priceText(svc)}${svc.detail ? ' · ' + escapeHtml(svc.detail) : ''}.</div>`;
-        else if (svc.detail) note = `<div class="slot-note"><i class="fas fa-box-open"></i>${escapeHtml(svc.detail)}</div>`;
     }
     const whoSel = svc && two
         ? `<select class="who-select" aria-label="Terapis untuk ${escapeHtml(label)}" onchange="setWho('${key}', this.value)">
@@ -3783,14 +3916,14 @@ function slotHtml(key, label, tag, item, placeholder, numLabel) {
                 <span class="slot-ded" id="ded-${key}">${tag}</span></div>
             <div class="slot-body ${two && svc ? 'with-who' : ''}">
                 <button type="button" class="slot-pick" onclick="openPicker('${key}')">
-                    ${svc ? `<span><b>${escapeHtml(svcLabel(svc))} ${svc.hot ? '<span class="badge-hot">Hot</span>' : ''}</b><small>${svc.legacy ? 'Rekod lama' : escapeHtml(svc.id) + ' · ' + priceText(svc)}</small></span>`
+                    ${svc ? `<span><b>${escapeHtml(svcLabel(svc))} ${svc.hot ? '<span class="badge-hot">Hot</span>' : ''}</b><small>${svc.legacy ? 'Rekod lama' : escapeHtml(range ? priceText(svc) : svc.detail || catName(catOf(svc.cat).name))}</small></span>`
                           : `<span><i class="fas fa-plus" style="margin-right:8px"></i>${placeholder}</span>`}
                     <i class="fas fa-chevron-down"></i>
                 </button>
                 <label class="slot-price ${svc ? '' : 'disabled'} ${needPrice ? 'need' : ''}" aria-label="Harga ${escapeHtml(label)}"><span>RM</span>
                     <input type="number" step="0.01" min="0" inputmode="decimal" id="price-${key}" ${svc ? '' : 'disabled'}
                            value="${item && item.price !== '' && item.price != null ? item.price : ''}" placeholder="${range ? 'Isi jumlah' : '0.00'}"
-                           oninput="setSlotPrice('${key}', this.value)"></label>
+                           onfocus="this.select()" oninput="setSlotPrice('${key}', this.value)"></label>
                 ${whoSel}
                 <button type="button" class="slot-clear" onclick="clearSlot('${key}')" ${svc ? '' : 'disabled'} aria-label="Buang"><i class="fas fa-xmark"></i></button>
             </div>
@@ -3800,19 +3933,15 @@ function slotHtml(key, label, tag, item, placeholder, numLabel) {
 }
 
 function renderSlots() {
-    const mains = MAIN_DEFS.map((d, i) => slotHtml(d.key, d.label, i === 0 ? 'Wajib' : 'Pilihan', formMain[i], d.placeholder, i + 1)).join('');
+    const main = i => slotHtml(MAIN_DEFS[i].key, MAIN_DEFS[i].label, i === 0 ? 'Wajib' : 'Pilihan', formMain[i], MAIN_DEFS[i].placeholder, i + 1);
     const addons = formAddons.map((a, i) => slotHtml('a' + a.uid, `Add-On ${i + 1}`, '', a, 'Pilih Add-On', '+')).join('');
     document.getElementById('slots').innerHTML = `
-        ${mains}
-        <div class="addon-block">
-            <div class="addon-head">
-                <div><b><i class="fas fa-layer-group"></i> Tambahan (Add-On)</b>
-                    <small>Keuntungan kedai ditolak bagi setiap Add-On ikut jadual tier.</small></div>
-                <span class="addon-count">${formAddons.length} Add-On</span>
-            </div>
-            ${addons || '<div class="addon-empty">Tiada Add-On. Tekan butang di bawah untuk menambah.</div>'}
-            <button type="button" class="addon-add" onclick="openPicker('new')"><i class="fas fa-plus"></i> Tambah Add-On</button>
-        </div>`;
+        ${main(0)}${formMain[1] ? main(1) : ''}${addons}
+        <div class="slot-more">
+            ${formMain[1] ? '' : `<button type="button" onclick="openPicker('m1')"><i class="fas fa-plus"></i> Rawatan Kedua</button>`}
+            <button type="button" onclick="openPicker('new')"><i class="fas fa-plus"></i> Tambah Add-On</button>
+        </div>
+        ${formAddons.length ? '<small class="slot-help">Keuntungan kedai ditolak bagi setiap Add-On ikut jadual tier.</small>' : ''}`;
 }
 function refreshWhoOptions() {
     const n = currentNames();
@@ -3879,37 +4008,59 @@ function openPicker(key) {
     document.getElementById('picker-q').value = '';
     renderPicker();
     document.getElementById('picker').classList.add('active');
-    setTimeout(() => document.getElementById('picker-q').focus(), 60);
+    document.getElementById('picker-cats').scrollLeft = 0;
+    const list = document.getElementById('picker-list'), current = list.querySelector('.current');
+    list.scrollTop = 0;
+    if (current) list.scrollTop = (current.closest('.pick-group') || current).getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 3;
+    // Telefon: jangan naikkan papan kekunci sebelum staf mahu mencari
+    if (!isTouch()) setTimeout(() => document.getElementById('picker-q').focus(), 60);
 }
 function closePicker() { document.getElementById('picker').classList.remove('active'); pickerSlot = null; }
+function setPickerCat(key) {
+    pickerCat = key;
+    document.getElementById('picker-q').value = '';
+    renderPicker();
+    document.getElementById('picker-list').scrollTop = 0;
+    centerChip(document.getElementById('picker-cats'));
+}
+function onPickerSearch() { renderPicker(); document.getElementById('picker-list').scrollTop = 0; }
+function onPickerKey(e) {   // Enter = pilih hasil pertama
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const first = e.target.value.trim() && document.querySelector('#picker-list .pick-item, #picker-list .var-chip');
+    if (first) first.click();
+}
 function renderPicker() {
     const isAddon = pickerSlot === 'new' || (pickerSlot && pickerSlot[0] === 'a');
-    const q = document.getElementById('picker-q').value.trim().toLowerCase();
+    const q = document.getElementById('picker-q').value.trim();
     const allowed = SERVICES.filter(s => s.active !== false && (isAddon || !s.addonOnly));
-    const cats = [...CATEGORIES, ...(isAddon ? [EXTRA_CATEGORY] : [])];
+    const cats = [...CATEGORIES, ...(isAddon ? [EXTRA_CATEGORY] : [])].filter(c => allowed.some(s => s.cat === c.key));
     const current = pickerSlot && pickerSlot !== 'new' ? getFormItem(pickerSlot)?.id : null;
-    document.getElementById('picker-cats').innerHTML =
-        `<button type="button" class="cat-chip ${pickerCat === 'all' ? 'active' : ''}" onclick="pickerCat='all';renderPicker()">Semua</button>` +
-        cats.map(c => `<button type="button" class="cat-chip ${pickerCat === c.key ? 'active' : ''}" onclick="pickerCat='${c.key}';renderPicker()">${escapeHtml(c.name)}</button>`).join('');
+    const filter = q ? 'all' : pickerCat;
+    const chip = (key, label) => `<button type="button" class="cat-chip ${filter === key ? 'active' : ''}" aria-pressed="${filter === key}" onclick="setPickerCat('${key}')">${label}</button>`;
+    document.getElementById('picker-cats').innerHTML = chip('all', 'Semua') + cats.map(c => chip(c.key, escapeHtml(catName(c.name)))).join('');
     let count = 0;
     const html = cats.map(c => {
-        if (pickerCat !== 'all' && pickerCat !== c.key) return '';
+        if (filter !== 'all' && filter !== c.key) return '';
         const list = allowed.filter(s => s.cat === c.key && matchService(s, q));
         if (!list.length) return '';
         count += list.length;
-        return `<div class="picker-group"><h4>${escapeHtml(c.name)}</h4>${list.map(s => {
-            const ded = s.rule === 'zero' ? 'Harga manual · untung kedai RM0' : s.rule === 'outcall' ? 'Untung kedai RM20 / tempahan' : (s.rule === 'tambah' || s.rule === 'fixed') ? `Untung kedai ${fmtRM(s.fixedProfit ?? 10)}`
-                : (isAddon && !isRange(s) ? `Potongan kedai ${fmtRM(getBaseProfit(s.price))}` : '');
+        const dedOf = s => ruleText(s) || (isAddon && !isRange(s) ? `Potongan kedai ${fmtRM(getBaseProfit(s.price))}` : '');
+        return `<div class="picker-group"><h4>${escapeHtml(catName(c.name))}</h4>${groupVariants(list).map(g => {
+            const s = g[0], hot = g.some(x => x.hot) ? '<span class="badge-hot">Hot</span>' : '';
+            if (g.length > 1) return `
+            <div class="pick-group"><b>${escapeHtml(s.name)} ${hot}</b>${s.detail ? `<small>${escapeHtml(s.detail)}</small>` : ''}${variantChips(g, 'pickService', current)}</div>`;
+            const meta = [s.variant, s.detail, dedOf(s)].filter(Boolean);
             return `
-            <button type="button" class="pick-item ${current === s.id ? 'current' : ''}" onclick="pickService('${s.id}')">
-                <span><b>${escapeHtml(svcLabel(s))} ${s.hot ? '<span class="badge-hot">Hot</span>' : ''}</b>
-                <small>${[s.detail, ded].filter(Boolean).map(escapeHtml).join(' · ') || s.id}</small></span>
-                <span class="pick-price">${priceText(s)}</span>
+            <button type="button" class="pick-item ${current === s.id ? 'current' : ''}" onclick="pickService('${escapeHtml(s.id)}')">
+                <span><b>${escapeHtml(s.name)} ${hot}</b>${meta.length ? `<small>${meta.map(escapeHtml).join(' · ')}</small>` : ''}</span>
+                <span class="pick-price">${current === s.id ? '<i class="fas fa-check"></i> ' : ''}${priceText(s)}</span>
             </button>`;
         }).join('')}</div>`;
     }).join('');
     document.getElementById('picker-list').innerHTML = html || `<div class="cat-empty">${allowed.length ? 'Tiada perkhidmatan sepadan.' : 'Katalog masih kosong. Tambah perkhidmatan di tab Katalog.'}</div>`;
     document.getElementById('picker-count').textContent = `${count} perkhidmatan`;
+    document.getElementById('picker-foot').hidden = !current;
 }
 function pickService(id) {
     const key = pickerSlot;
@@ -3923,13 +4074,17 @@ function pickService(id) {
         formMain[i] = svc ? { id: svc.id, price, who: formMain[i]?.who || (i === 1 ? '2' : '1') } : null;
     } else {
         const a = getFormItem(key);
-        if (a && svc) { a.id = svc.id; a.price = price; }
+        if (a && svc) { a.id = svc.id; a.price = price; a.parts = null; }
         else if (a) formAddons = formAddons.filter(x => x !== a);
     }
     closePicker();
     renderSlots();
     updateCalc();
-    if (svc && isRange(svc)) setTimeout(() => document.getElementById('price-' + focusKey)?.focus(), 50);
+    const card = svc && document.getElementById('slot-' + focusKey);
+    if (!card) return;
+    card.classList.add('just');
+    card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (isRange(svc)) document.getElementById('price-' + focusKey)?.focus({ preventScroll: true });
 }
 
 /* ---------- Kiraan langsung ---------- */
@@ -4036,7 +4191,7 @@ function openModal(serviceId) {
     renderSlots();
     updateCalc();
     showModal();
-    setTimeout(() => document.getElementById('cphone').focus(), 50);
+    if (!isTouch()) setTimeout(() => document.getElementById('cphone').focus(), 50);
 }
 
 function editItem(id) {
@@ -4098,7 +4253,20 @@ function editItem(id) {
     showModal();
 }
 
-function showModal() { document.getElementById('modal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+const formKey = () => JSON.stringify([slotsKey(), ['cphone', 'cname', 'cnotes'].map(id => document.getElementById(id).value.trim())]);
+let formOpened = '';
+function showModal() {
+    const box = document.getElementById('modal');
+    box.classList.add('active');
+    box.firstElementChild.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    formOpened = formKey();
+}
+// Tutup tanpa sengaja (tekan luar borang, Esc, butang Kembali): tanya dahulu jika borang sudah diisi
+function dismissModal() {
+    if (formKey() !== formOpened && !confirm('Borang ini belum disimpan. Tutup dan buang isinya?')) return;
+    closeModal();
+}
 function closeModal() { closePicker(); document.getElementById('modal').classList.remove('active'); document.body.style.overflow = ''; }
 
 /* ---------- Simpan ---------- */
