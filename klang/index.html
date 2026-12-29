@@ -1393,6 +1393,8 @@
             .tc-side b { display: block; font-size: .9rem; font-weight: 700; color: var(--text); }
             .tx-card .icon-btn { width: 40px; height: 44px; margin-top: -10px; }
             .tx-card .menu-list { top: 34px; min-width: 200px; }
+        }
+        @media (max-width: 1399px) {   /* gaji: kad sehingga jadual muat sepenuhnya */
             .gaji-panel .table-container { display: none; }
             .gaji-panel .table-container.is-empty { display: block; }
             .gaji-panel .table-container.is-empty table { display: none; }
@@ -1409,9 +1411,11 @@
             .gc-act { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
             .gc-act .btn { height: 44px; }
         }
-        @media (min-width: 769px) and (max-width: 1099px) {
+        @media (min-width: 769px) and (max-width: 1399px) {
             .gaji-cards { display: grid; grid-template-columns: 1fr 1fr; }
             .gaji-card:nth-child(odd) { border-right: 1px solid var(--border); }
+        }
+        @media (min-width: 769px) and (max-width: 1099px) {
             .tx-card { padding-left: 20px; }
             .tc-day { padding: 8px 20px; }
         }
@@ -1629,6 +1633,56 @@
             [data-view-panel="katalog"] .page-head h2 { font-size: 1.02rem; }
             [data-view-panel="katalog"] .head-actions .btn { padding: 0 10px; font-size: .8rem; }
         }
+
+        /* ===== Kemasan menyeluruh ===== */
+        .stat-value, .stat-today b, td.text-right, th.text-right, .gc-net b, .gc-lines b, .form-footer b, .table-footer b, .amt, .tc-day span { white-space: nowrap; }
+        .gaji-table { min-width: 0; }
+        .gaji-table td:first-child { min-width: 170px; }
+        .gaji-table .row-actions { flex-wrap: nowrap; gap: 6px; }
+        @media (min-width: 1100px) and (max-width: 1500px) {
+            .gaji-table th, .gaji-table td, .records-panel th, .records-panel td { padding-left: 8px; padding-right: 8px; }
+            .gaji-table th:first-child, .gaji-table td:first-child, .records-panel th:first-child, .records-panel td:first-child { padding-left: 16px; }
+            .gaji-table th:last-child, .gaji-table td:last-child, .records-panel th:last-child, .records-panel td:last-child { padding-right: 16px; }
+            .gaji-table .btn-sm { padding: 0 10px; }
+            .records-panel table { min-width: 0; }
+        }
+        @media (min-width: 1100px) and (max-width: 1439px) { .day { padding-left: 4px; padding-right: 2px; } .day .amt { font-size: .66rem; letter-spacing: -.02em; } }
+        thead[hidden] { display: none; }
+        .t-group-head .t-selected { display: none; }
+        input:disabled, select:disabled { background: var(--surface-3); color: var(--muted); opacity: 1; }
+        #empty-new { margin-top: 4px; }
+        #empty-msg #empty-new i { display: inline-block; width: auto; height: auto; background: none; border-radius: 0; color: inherit; font-size: .85rem; }
+        .empty-flex { padding: 28px 20px; text-align: center; }
+        .no-data .insights { display: none; }
+        .split-table th, .split-table td { padding-left: 8px; padding-right: 8px; }
+        @media (max-width: 1099px) {
+            .tx-card { cursor: pointer; }
+            .tx-card:active { background: var(--surface-2); }
+            .tx-card .tc-sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; margin-left: -14px; clip-path: inset(0 0 0 14px); }
+            .tx-card .tc-sub > span { position: relative; padding-left: 14px; }
+            .tx-card .tc-sub > span:not(.note)::before { content: '·'; position: absolute; left: 5px; }
+            .tx-card .tc-sub > .note { flex-basis: 100%; margin-top: 2px; }
+        }
+        @media (max-width: 768px) {
+            .greet { display: none; }
+            .no-data .dash-grid > :first-child { display: none; }
+            .cat-toolbar.gaji-toolbar { margin: 14px 0 12px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+            .cat-toolbar.gaji-toolbar .chip-row { margin: 0; padding: 0; }
+            .therapist-block.few .t-chips { display: flex !important; gap: 8px; padding: 0; }
+            .therapist-block.few .t-chip { height: 44px; }
+            .therapist-block.few .t-select-btn { display: none; }
+            .therapist-block.few .t2-group.collapsed .t-chips { display: none !important; }
+            .therapist-block.few .t2-group.collapsed .t2-expand { display: flex !important; }
+            .pay-chip { flex: 1 1 auto; justify-content: center; padding: 0 10px; }
+            .pay-chip i { display: none; }
+            #tier-toggle { min-height: 44px; margin: -6px 0; }
+            .svc-form .fgrid > :nth-child(2) { display: none; }
+            .split-table th, .split-table td { padding-left: 4px; padding-right: 4px; }
+        }
+        @media (max-width: 379px) {
+            .split-table { font-size: .74rem; }
+            .split-table td b { font-size: inherit; }
+        }
 </style>
 </head>
 <body class="loading">
@@ -1815,7 +1869,7 @@
                 </table>
             </div>
             <div class="tx-cards" id="tx-cards"></div>
-            <div id="empty-msg" class="empty-flex"><i class="far fa-folder-open"></i><span id="empty-text">Tiada rekod dijumpai untuk paparan ini.</span></div>
+            <div id="empty-msg" class="empty-flex"><i class="far fa-folder-open"></i><span id="empty-text">Tiada rekod dijumpai untuk paparan ini.</span><button type="button" class="btn btn-primary-solid" id="empty-new" onclick="openModal()" hidden><i class="fas fa-plus"></i> Rekod Baru</button></div>
             <div class="table-more" id="table-more" hidden></div>
             <div class="table-footer" id="table-footer"></div>
         </section>
@@ -1913,7 +1967,7 @@
                     </tr></thead>
                     <tbody id="gaji-body"></tbody>
                 </table>
-                <div id="gaji-empty" class="empty-flex"><i class="fas fa-user-clock"></i>Tiada transaksi dalam tempoh ini.</div>
+                <div id="gaji-empty" class="empty-flex"><i class="fas fa-user-clock"></i>Belum ada gaji untuk tempoh ini. Gaji dikira sendiri apabila transaksi direkod.</div>
             </div>
             <div class="gaji-cards" id="gaji-cards"></div>
             <div class="table-footer" id="gaji-footer"></div>
@@ -2181,7 +2235,7 @@
                 <div class="form-section"><i class="fas fa-calculator"></i> Pecahan keuntungan kedai</div>
                 <div class="calc-box">
                     <div class="calc-body">
-                        <div class="calc-title"><span>Bagaimana keuntungan kedai dikira</span><button type="button" onclick="toggleTierTable()" id="tier-toggle">Lihat jadual tier</button></div>
+                        <div class="calc-title"><span>Cara kiraan</span><button type="button" onclick="toggleTierTable()" id="tier-toggle">Jadual tier</button></div>
                         <div id="calc-lines"></div>
                         <div id="calc-split"></div>
                         <table class="tier-table" id="tier-table"></table>
@@ -2512,6 +2566,12 @@ function formatDate(value) {
 }
 function formatLongDate(d) { return `${DAY_NAMES[d.getDay()]}, ${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`; }
 function cleanPhone(value) { return String(value ?? '').replace(/^'/, ''); }
+// Nama ringkas untuk paparan ("Suhairi Bin Kasman" → "Suhairi"). Resit, slip, laporan & data kekal nama penuh.
+function shortName(full) {
+    const cut = n => String(n ?? '').split(/\s+(?:bin|binti|bt\.?|b\.|a\/l|a\/p)\s+/i)[0].trim();
+    const short = cut(full);
+    return !short || THERAPISTS.some(t => t !== full && cut(t).toLowerCase() === short.toLowerCase()) ? String(full ?? '') : short;
+}
 function initials(name) {
     const parts = String(name ?? '').trim().split(/\s+/).filter(Boolean);
     return ((parts[0]?.[0] || '?') + (parts[1]?.[0] || '')).toUpperCase();
@@ -2612,7 +2672,7 @@ function renderHeroDate() {
     const now = new Date();
     const h = now.getHours();
     const greet = h < 12 ? 'Selamat Pagi' : h < 14 ? 'Selamat Tengah Hari' : h < 19 ? 'Selamat Petang' : 'Selamat Malam';
-    document.getElementById('head-date').textContent = `${greet} · ${formatLongDate(now)}`;
+    document.getElementById('head-date').innerHTML = `<span class="greet">${greet} · </span>${formatLongDate(now)}`;
     document.getElementById('greeting').textContent = 'Dashboard Operasi';
 }
 
@@ -3409,8 +3469,11 @@ function renderTable() {
     const rows = getVisibleRecords();
     document.getElementById('empty-text').textContent = !customers.length && syncFailed
         ? 'Tiada data dalam peranti ini dan database tidak dapat dihubungi.'
-        : document.getElementById('search').value ? 'Tiada rekod sepadan dengan carian.' : 'Tiada transaksi untuk tempoh ini.';
+        : document.getElementById('search').value ? 'Tiada rekod sepadan dengan carian.'
+        : !customers.length ? 'Belum ada transaksi. Rekod pelanggan pertama untuk mula melihat jualan di sini.' : 'Tiada transaksi untuk tempoh ini.';
     empty.style.display = rows.length ? 'none' : 'flex';
+    document.getElementById('empty-new').hidden = !!document.getElementById('search').value || !SERVICES.length;
+    body.closest('table').querySelector('thead').hidden = !rows.length;
 
     // Papar sebahagian dahulu; jumlah dan eksport tetap meliputi semua rekod yang ditapis
     const context = [getViewLabel(), document.getElementById('search').value].join('|');
@@ -3424,7 +3487,7 @@ function renderTable() {
     const newDay = (v, i) => i === 0 || shown[i - 1].date !== v.date;
 
     // Nama terapis dipaparkan pada setiap rawatan jika transaksi melibatkan lebih dari seorang terapis
-    const whoTag = (v, it) => it && recordTherapists(v).length > 1 && itemNames(it).length ? ` <span class="who-tag${itemNames(it).length > 1 ? ' both' : ''}">${escapeHtml(itemNames(it).join(' & '))}</span>` : '';
+    const whoTag = (v, it) => it && recordTherapists(v).length > 1 && itemNames(it).length ? ` <span class="who-tag${itemNames(it).length > 1 ? ' both' : ''}">${escapeHtml(itemNames(it).map(shortName).join(' & '))}</span>` : '';
     const noteHtml = v => v.notes ? `<span class="note"><i class="far fa-note-sticky"></i>${escapeHtml(v.notes)}</span>` : '';
     const svcHtml = v => {
         const mains = v.items.filter(i => i.role === 'main'), adds = v.items.filter(i => i.role === 'addon');
@@ -3433,7 +3496,7 @@ function renderTable() {
         v.addons.map((a, i) => `<span class="addon-line">+ ${escapeHtml(a)}${whoTag(v, adds[i])}</span>`).join('') + noteHtml(v);
     };
     const visit = v => { const n = visitNo(v); return n > 1 ? `<span class="visit-tag" title="Pelanggan tetap">Lawatan ke-${n}</span>` : ''; };
-    const who = v => escapeHtml(recordTherapists(v).join(', ') || v.therapy1 || '-');
+    const who = v => escapeHtml(recordTherapists(v).map(shortName).join(', ') || shortName(v.therapy1) || '-');
 
     body.innerHTML = shown.map((v, i) => {
         const day = byDay[v.date], t = newDay(v, i) ? sumRows(day) : null;
@@ -3457,17 +3520,17 @@ function renderTable() {
 
     const item = (v, fn, icon, text) => `<button type="button" role="menuitem" data-id="${escapeHtml(v.id)}" onclick="closeMenus();${fn}(this.dataset.id)"><i class="fas ${icon}"></i><span><b>${text}</b></span></button>`;
     cards.innerHTML = shown.map((v, i) => (newDay(v, i) ? `<div class="tc-day"><b>${escapeHtml(dayName(v.date))}</b><span>${money(sumRows(byDay[v.date]).price)}</span></div>` : '') + `
-        <article class="tx-card">
+        <article class="tx-card" data-id="${escapeHtml(v.id)}" onclick="if (!event.target.closest('.menu')) openResit(this.dataset.id)">
             <div>
                 <div class="tc-name">${escapeHtml(v.name)}${visit(v)}</div>
                 <div class="tc-svc">${v.items.map(it => `<div>${it.role === 'addon' ? '+ ' : ''}${escapeHtml(it.label)}${whoTag(v, it)}</div>`).join('') || '-'}</div>
-                <div class="tc-sub">${[escapeHtml(v.time || ''), who(v), escapeHtml(v.payment || '')].filter(Boolean).join(' · ')}<br>${escapeHtml(v.phone)}</div>${noteHtml(v)}
             </div>
             <div class="tc-side"><b>${money(v.price)}</b>Kedai ${money(v.profit)}<br>Baki ${money(v.balance)}</div>
             <div class="menu" data-menu>
                 <button type="button" class="icon-btn" onclick="toggleMenu(this)" aria-haspopup="true" aria-expanded="false" aria-label="Tindakan untuk ${escapeHtml(v.name)}"><i class="fas fa-ellipsis-vertical"></i></button>
                 <div class="menu-list" role="menu">${item(v, 'openResit', 'fa-receipt', 'Resit')}${item(v, 'editItem', 'fa-pen', 'Kemas kini')}${item(v, 'deleteItem', 'fa-trash', 'Padam')}</div>
             </div>
+            <div class="tc-sub">${[escapeHtml(v.time || ''), who(v), escapeHtml(v.payment || ''), escapeHtml(v.phone)].filter(Boolean).map(x => `<span>${x}</span>`).join('')}${noteHtml(v)}</div>
         </article>`).join('');
 
     if (rows.length) {
@@ -3550,7 +3613,8 @@ function renderStats() {
         document.getElementById('stat-margin').textContent = '';
     }
     renderRank('top-treatments', treatmentCounts(monthData), 'kali');
-    renderRank('top-therapists', therapistCounts(monthData), 'sesi');
+    renderRank('top-therapists', therapistCounts(monthData).map(([n, c]) => [shortName(n), c]), 'sesi');
+    document.querySelector('[data-view-panel="dashboard"]').classList.toggle('no-data', dataReady && !monthData.length);
     const pay = {};
     monthData.forEach(v => { const k = v.payment || 'Tidak direkod'; pay[k] = (pay[k] || 0) + v.price; });
     renderRank('top-payments', Object.entries(pay).sort((a, b) => b[1] - a[1]), '', money);
@@ -3727,7 +3791,7 @@ function openServiceEditor(id) {
     updateSvcPreview();
     document.getElementById('svc-modal').classList.add('active');
     document.body.style.overflow = 'hidden';
-    setTimeout(() => document.getElementById('sv-name').focus(), 50);
+    if (!isTouch()) setTimeout(() => document.getElementById('sv-name').focus(), 50);
 }
 function closeServiceEditor() { document.getElementById('svc-modal').classList.remove('active'); document.body.style.overflow = ''; }
 function setPriceType(t) {
@@ -3820,7 +3884,8 @@ function renderTherapistChips(n) {
     const names = n === 2 ? ['Tiada', ...THERAPISTS] : THERAPISTS;
     const chip = (val, text, plain) => `<button type="button" class="t-chip ${plain ? 'plain' : ''} ${value === val ? 'active' : ''}" data-v="${escapeHtml(val)}" onclick="selectTherapist(${n}, this.dataset.v)">${plain ? '' : `<span class="ini">${escapeHtml(initials(text))}</span>`}${escapeHtml(text)}</button>`;
     document.getElementById('tchips-' + n).innerHTML =
-        names.map(x => chip(x, x, x === 'Tiada')).join('') + chip('Open', '+ Lain-lain', true);
+        names.map(x => chip(x, shortName(x), x === 'Tiada')).join('') + chip('Open', '+ Lain-lain', true);
+    document.querySelector('.therapist-block').classList.toggle('few', THERAPISTS.length <= 4);
     const shown = value === 'Open' ? (document.getElementById('ctherapy_other' + n).value.trim() || 'Lain-lain') : value;
     document.getElementById('t-selected-' + n).textContent = shown;
     document.getElementById('t-btn-' + n).textContent = shown;
@@ -4141,7 +4206,7 @@ function renderSplit(byTherapist) {
     if (!rows.length) return '';
     return `<div class="calc-split"><div class="calc-title"><span><i class="fas fa-wallet"></i> Pembahagian untuk gaji pekerja</span></div>
         <table class="split-table"><tr><th>Terapis</th><th class="text-right">Jumlah</th><th class="text-right">Kedai</th><th class="text-right">Baki (gaji)</th></tr>
-        ${rows.map(([n, o]) => `<tr><td><b>${escapeHtml(n)}</b></td><td class="text-right">${money(o.price)}</td><td class="text-right">−${money(o.profit)}</td><td class="text-right"><b>${money(o.balance)}</b></td></tr>`).join('')}</table></div>`;
+        ${rows.map(([n, o]) => `<tr><td><b>${escapeHtml(shortName(n))}</b></td><td class="text-right">${money(o.price)}</td><td class="text-right">−${money(o.profit)}</td><td class="text-right"><b>${money(o.balance)}</b></td></tr>`).join('')}</table></div>`;
 }
 function renderTierTable(activeTiers) {
     const on = new Set((activeTiers || []).map(t => t.label));
@@ -4152,7 +4217,7 @@ function renderTierTable(activeTiers) {
 function toggleTierTable() {
     const el = document.getElementById('tier-table');
     el.classList.toggle('show');
-    document.getElementById('tier-toggle').textContent = el.classList.contains('show') ? 'Sembunyi jadual tier' : 'Lihat jadual tier';
+    document.getElementById('tier-toggle').textContent = el.classList.contains('show') ? 'Sembunyi jadual' : 'Jadual tier';
 }
 
 /* ---------- Buka / tutup ---------- */
@@ -5053,6 +5118,7 @@ function renderGaji() {
     document.getElementById('gp-this').classList.toggle('active', ym(now.getFullYear(), now.getMonth()));
     document.getElementById('gp-last').classList.toggle('active', ym(now.getFullYear(), now.getMonth() - 1));
     document.getElementById('gaji-count').textContent = `${list.length} pekerja`;
+    document.querySelector('.gaji-table thead').hidden = !list.length;
     document.getElementById('gaji-empty').style.display = list.length ? 'none' : 'flex';
     document.getElementById('gaji-empty').parentElement.classList.toggle('is-empty', !list.length);
     const status = w => w.status === 'Dibayar' ? '<span class="pay-status paid">Dibayar</span>'
@@ -6297,7 +6363,7 @@ async function openEmployee(i) {
     document.getElementById('emp-kp-hint').textContent = 'Tarikh lahir & jantina diisi automatik daripada IC.';
     updateEmpProgress();
     document.getElementById('emp-modal').classList.add('active');
-    setTimeout(() => document.getElementById('emp-nama-penuh').focus(), 60);
+    if (!isTouch()) setTimeout(() => document.getElementById('emp-nama-penuh').focus(), 60);
 }
 function closeEmployee() { document.getElementById('emp-modal').classList.remove('active'); }
 function readEmpForm() {
